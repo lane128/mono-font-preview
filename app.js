@@ -17,6 +17,19 @@
   let ligaturesOn = true;
   let singleCol = false;
 
+  // Lazy-load optional Google Fonts bundles so initial load stays fast
+  const loadedBundles = new Set();
+  function ensureGoogleFontBundle(key, href) {
+    if (loadedBundles.has(key)) return;
+    loadedBundles.add(key);
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    document.head.appendChild(link);
+  }
+  const CLASSIC_GF_URL = "https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600;700&family=Geist+Mono:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Victor+Mono:ital,wght@0,400;0,700;1,400&display=swap";
+  const NOTO_SC_GF_URL = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap";
+
   const PRESETS = {
     cjk: () => `<span class="c-muted">┌────────────────┬──────────┬──────────┐</span>
 <span class="c-muted">│</span> <span class="bold">服务名称</span>       <span class="c-muted">│</span> <span class="bold">状态</span>     <span class="c-muted">│</span> <span class="bold">延迟</span>     <span class="c-muted">│</span>
@@ -284,6 +297,15 @@
     }));
   }
 
+  function isCardFontLoading(item) {
+    const families = item.latin.split(",").map((s) => s.trim().replace(/^['"]|['"]$/g, ""));
+    for (const f of document.fonts) {
+      const fam = f.family.replace(/^['"]|['"]$/g, "");
+      if (f.status === "loading" && families.includes(fam)) return true;
+    }
+    return false;
+  }
+
   function measureVisibleCards() {
     const hasTable = currentPreset === "cjk" || currentPreset === "diff";
     document.querySelectorAll(".card").forEach((card) => {
@@ -293,6 +315,11 @@
         return;
       }
       pill.style.display = "";
+      if (isCardFontLoading(card._item)) {
+        pill.classList.remove("loaded", "fallback");
+        pill.textContent = "字体加载中…";
+        return;
+      }
       const drift = measureDomDrift(card.querySelector(".term"));
       if (drift === null) return;
       pill.classList.remove("loaded", "fallback");
@@ -375,6 +402,9 @@
     document.querySelectorAll("#catTabs button").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     activeCat = btn.dataset.cat;
+    if (activeCat === "classic" || activeCat === "all") {
+      ensureGoogleFontBundle("classic", CLASSIC_GF_URL);
+    }
     // Default to SS diff preset when opening Iosevka tab if user hasn't customized
     if (activeCat === "iosevka" && currentPreset === "cjk") {
       currentPreset = "diff";
@@ -435,6 +465,9 @@
 
   document.getElementById("cjkSelect").addEventListener("change", (e) => {
     currentCjk = e.target.value;
+    if (currentCjk === "'Noto Sans SC'") {
+      ensureGoogleFontBundle("noto-sc", NOTO_SC_GF_URL);
+    }
     document.querySelectorAll(".card").forEach((card) => {
       card.querySelector(".term").style.fontFamily = getCardFamily(card._item);
     });
