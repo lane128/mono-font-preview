@@ -12,7 +12,7 @@
       railTypeLabel: "排版与筛选项",
       catIndep: "独立 0.500em 严选",
       catIosevka: "Iosevka 全变体",
-      catClassic: "经典 0.55–0.60em 对照",
+      catClassic: "经典 0.55–0.62em 对照",
       catAll: "全部精选字体",
       stageTitle: "经纬对照舞台",
       stageSub: "左侧可切换任意字体，与 Sarasa Term SC 基准同屏实测右框线",
@@ -78,7 +78,7 @@
       secIosevkaSs: "Iosevka 官方风格集 (SS01–SS18)",
       secIosevkaSsSub: "全部严格 0.500em，复刻主流经典编程字形",
       secClassic: "经典编程字体对照（非 0.500em）",
-      secClassicSub: "0.55–0.60em 宽字距，直观对照中英混排时的右框线偏移",
+      secClassicSub: "0.55–0.62em 宽字距，直观对照中英混排时的右框线偏移",
       secBaseline: "对照基准",
       secBaselineSub: "Sarasa Term SC（原生 2:1 融合标尺）",
       cjkOptHiragino: "冬青黑体 GB（0.05px）",
@@ -97,7 +97,7 @@
       railTypeLabel: "Typography & filters",
       catIndep: "Independent 0.500em",
       catIosevka: "Iosevka Family",
-      catClassic: "Classic 0.55–0.60em",
+      catClassic: "Classic 0.55–0.62em",
       catAll: "All Curated Fonts",
       stageTitle: "Warp-Weft Comparison Stage",
       stageSub: "Compare any candidate side by side against Sarasa Term SC with live border measurement",
@@ -163,7 +163,7 @@
       secIosevkaSs: "Iosevka stylistic sets (SS01–SS18)",
       secIosevkaSsSub: "Strict 0.500em geometry echoing classic programming typefaces",
       secClassic: "Classic coding reference (non-0.500em)",
-      secClassicSub: "0.55–0.60em widths included for direct CJK border-drift inspection",
+      secClassicSub: "0.55–0.62em widths included for direct CJK border-drift inspection",
       secBaseline: "Reference baseline",
       secBaselineSub: "Sarasa Term SC (native 2:1 composite benchmark)",
       cjkOptHiragino: "Hiragino Sans GB (0.05px)",
@@ -185,7 +185,7 @@
   const COPY_SVG = `<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="7.5" height="8" rx="1.4"/><path d="M10.5 5.5V3.8A1.3 1.3 0 0 0 9.2 2.5H4.3A1.3 1.3 0 0 0 3 3.8v6.9A1.3 1.3 0 0 0 4.3 12h1.2"/></svg>`;
   const CLOSE_SVG = `<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg>`;
 
-  const CLASSIC_GF_URL = "https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600;700&family=Geist+Mono:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Victor+Mono:ital,wght@0,400;0,700;1,400&display=swap";
+  const CLASSIC_GF_URL = "https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@300..800&family=Cascadia+Mono:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600;700&family=Geist+Mono:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Victor+Mono:ital,wght@0,400;0,700;1,400&display=swap";
   const NOTO_SC_GF_URL = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap";
   const loadedBundles = new Set();
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");

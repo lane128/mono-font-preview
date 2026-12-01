@@ -166,9 +166,9 @@ components:
 
 **Creative North Star: "The Indigo Loom Swatchboard"**
 
-Mono Font Preview arranges 44 monospace typefaces like unbleached linen swatch sheets laid across an East Asian indigo dyer's inspection bench. A persistent `276px` control rail — warm unbleached ecru-linen in Day, deep Aizome indigo in Night — anchors navigation, filters, Day/Night lighting, bilingual toggles, and the live Homebrew shortlist on the left, while the right workspace opens into a calm, warm unbleached ecru-linen field where every candidate typeface is inspected live against `Sarasa Term SC`.
+Mono Font Preview arranges 46 monospace typefaces like unbleached linen swatch sheets laid across an East Asian indigo dyer's inspection bench. A persistent `276px` control rail — warm unbleached ecru-linen in Day, deep Aizome indigo in Night — anchors navigation, filters, Day/Night lighting, bilingual toggles, and the live Homebrew shortlist on the left, while the right workspace opens into a calm, warm unbleached ecru-linen field where every candidate typeface is inspected live against `Sarasa Term SC`.
 
-Every visual choice favors direct mechanical proof over assertion. Rather than marketing banners or nested card chrome, the workspace opens straight into an operate-mode laboratory: live DOM `Range` geometry drops a vertical warp plumb-thread (`#1c2d5a` Aizome Indigo in Day, `#e6dfc8` Warm Ecru in Night) straight down each box-drawing table's rightmost border (`│`), exposing whether a `0.500em` cut locks flush (`Δ 0.00px`) or a `0.55–0.60em` classic typeface drifts into a persimmon-ochre error band. UI chrome stays crisp and neutral in `IBM Plex Sans` and `IBM Plex Mono` so the 44 rendered specimens carry the surface's typographic voice.
+Every visual choice favors direct mechanical proof over assertion. Rather than marketing banners or nested card chrome, the workspace opens straight into an operate-mode laboratory: live DOM `Range` geometry drops a vertical warp plumb-thread (`#1c2d5a` Aizome Indigo in Day, `#e6dfc8` Warm Ecru in Night) straight down each box-drawing table's rightmost border (`│`), exposing whether a `0.500em` cut locks flush (`Δ 0.00px`) or a `0.55–0.62em` classic typeface drifts into a persimmon-ochre error band. UI chrome stays crisp and neutral in `IBM Plex Sans` and `IBM Plex Mono` so the 46 rendered specimens carry the surface's typographic voice.
 
 **Key Characteristics:**
 - Committed Day/Night rail inversion: a warm ecru-linen control rail on unbleached ecru-linen sheets (`#f4efe4` / `#fbf9f3`) in Day mode, flipping to a deep indigo-vat control rail and surfaces unified by a warm ecru accent (`#e6dfc8`) in Night mode.
@@ -191,14 +191,14 @@ The palette pairs warm unbleached ecru-linen navigation chrome in Day with steep
 - **Dyer's Emerald** (`#0e6b4b`): Strict verification pass (`drift ≤ 0.25px`), locally installed badges, pinned on-stage links, `100%` locked fidelity bars in Day mode, and the Day rail's control accent.
 - **Dyer's Emerald Soft** (`#e1f3eb`): Tinted fill behind locked status pills and installed badges (paired with `#92d2b9` borders).
 - **Rail Mint** (`#5de0ad` Night) and **Dyer's Emerald** (`#0e6b4b` Day): High-legibility signal accent on the rail—range slider tracks, active chip-switch knobs, shortlist count badges, and rail focus outlines; mint on the Night indigo rail, emerald on the Day linen rail.
-- **Persimmon Ochre** (`#b34a0a`): Measured right-border drift (`> 0.25px`), drifting warp plumb-threads, dashed drift band edges, and `0.55–0.60em` reference-width tags in Day mode.
+- **Persimmon Ochre** (`#b34a0a`): Measured right-border drift (`> 0.25px`), drifting warp plumb-threads, dashed drift band edges, and `0.55–0.62em` reference-width tags in Day mode.
 - **Persimmon Ochre Soft** (`#fceee3`): Tinted fill behind drifting alignment pills and classic-width badges (paired with `#e8b792` borders).
 - **Night Emerald** (`#34d399`) and **Night Amber** (`#f59e0b`): Luminous Night counterparts for locked 2:1 passes and border drift warnings (with Cinnabar Error `#b8252a` Day / `#f87171` Night reserved for diff deletions).
 
 ### Neutral
 - **Ecru Ground** (`#f4efe4`): Warm unbleached ecru-linen workspace ground and Day control rail background, echoed as the Night rail's active pill surface (`--rail-active-bg`) so controls and cloth belong to one textile.
 - **Ivory Paper** (`#fbf9f3`): Crisp bleached linen specimen sheet for the Comparison Stage, default swatch cards, active column toggle pill, and export container.
-- **Ecru Alt** (`#f0eadc`) and **Ecru Muted** (`#f5f0e5`): Recessed warm linen tones for the `Sarasa Term SC` reference pane, baseline card, secondary buttons, and subtly quieted `0.55–0.60em` reference cards.
+- **Ecru Alt** (`#f0eadc`) and **Ecru Muted** (`#f5f0e5`): Recessed warm linen tones for the `Sarasa Term SC` reference pane, baseline card, secondary buttons, and subtly quieted `0.55–0.62em` reference cards.
 - **Linen Selected** (`#eaeff9`): Cool indigo-tinted wash signaling a shortlisted specimen card (paired with a full Aizome Indigo border).
 - **Ecru Tint** (`#e8e1d1`): Warm tinted header bar on the Comparison Stage, column-layout switch well, neutral metadata fact pills, and the Day rail's recessed wells (search, CJK select, and pinned shortlist footer).
 - **Indigo Ink** (`#141d34`), **Slate Ink** (`#3e4b68`), and **Mist Ink** (`#566380`): Three-tier ink hierarchy for headings/specimens, bilingual descriptions, and tertiary metadata (`em` ratios, section counts, fidelity labels).
@@ -222,7 +222,7 @@ The palette pairs warm unbleached ecru-linen navigation chrome in Day with steep
 **Label/Mono Font:** IBM Plex Mono (with `ui-monospace, SFMono-Regular, Menlo, monospace`)
 **Specimen Font:** Live rendered candidate font family + user-selected CJK fallback (`Hiragino Sans GB`, `Sarasa Term SC`, `Noto Sans SC`, `PingFang SC`, or `Microsoft YaHei`)
 
-**Character:** Calm, crisp neo-grotesk chrome with a widened three-step heading hierarchy (`20px → 17px → 15px`) paired against fixed-width `IBM Plex Mono` telemetry so interface controls stay disciplined while the 44 live specimens carry all visual character.
+**Character:** Calm, crisp neo-grotesk chrome with a widened three-step heading hierarchy (`20px → 17px → 15px`) paired against fixed-width `IBM Plex Mono` telemetry so interface controls stay disciplined while the 46 live specimens carry all visual character.
 
 ### Hierarchy
 - **Headline** (`700`, `20px`, `1.25`, `-0.025em` tracking): Comparison Stage `h1` title anchoring the upper workbench.
@@ -287,7 +287,7 @@ Controls feel crisp, immediate, and mechanical—quiet at rest, unmistakably dec
 
 ### Cards / Containers
 - **Specimen Card:** `10px`-radius Ivory Paper (`#fbf9f3`) container with `1px` Loom Line border and `15px 18px` padding. Its specimen canvas renders directly on the card surface (no nested background box or inner border radius), separated cleanly from metadata by a `1px dashed` Loom Line (`border-top` in default 2-column mode and `≤ 1180px`; `border-left` in 1-column desktop mode).
-- **States:** Flat at rest; hover strengthens border to Warp Line Strong (`#9aa7c2`) with ambient card shadow; selected cards shift to Linen Selected (`#eaeff9` Day / `#1b2847` Night) with a full `--accent` border; `0.55–0.60em` reference cards sit on Ecru Muted (`#f5f0e5`) with Loom Line Soft border; the `Sarasa Term SC` baseline card sits on Ecru Alt with Warp Line Strong border.
+- **States:** Flat at rest; hover strengthens border to Warp Line Strong (`#9aa7c2`) with ambient card shadow; selected cards shift to Linen Selected (`#eaeff9` Day / `#1b2847` Night) with a full `--accent` border; `0.55–0.62em` reference cards sit on Ecru Muted (`#f5f0e5`) with Loom Line Soft border; the `Sarasa Term SC` baseline card sits on Ecru Alt with Warp Line Strong border.
 - **Comparison Stage & Export Panel:** `11px`-radius Ivory Paper framed containers with `1px` Loom Line border; the stage leads with an Ecru Tint (`#e8e1d1`) control bar (`12px 18px`) above two `16px 20px 18px` panes (`Sarasa Term SC` recessed in Ecru Alt on the right).
 
 ### Inputs / Fields

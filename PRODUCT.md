@@ -12,11 +12,11 @@ Developers, terminal power users, and bilingual CJK/Latin programmers (macOS, Wi
 
 ## Product Purpose
 
-Help bilingual developers visually compare 44 curated monospace fonts—especially strictly half-width (`0.500em`) English typefaces and the full Iosevka family (`SS01`–`SS18`)—measure real rendered 2:1 CJK/Latin vertical alignment in their own browser, shortlist candidates, and export ready-to-run Homebrew install commands.
+Help bilingual developers visually compare 46 curated monospace fonts—especially strictly half-width (`0.500em`) English typefaces and the full Iosevka family (`SS01`–`SS18`)—measure real rendered 2:1 CJK/Latin vertical alignment in their own browser, shortlist candidates, and export ready-to-run Homebrew install commands.
 
 ## Positioning
 
-Unlike general font galleries that show static ASCII-only code snippets, this tool proves exact 2:1 CJK/Latin grid alignment live in the visitor's actual browser using DOM `Range` vertical-border measurement (`≤ 0.05px` drift vs. `0.55–0.60em` reference fonts) alongside real-time local font detection and side-by-side comparison against `Sarasa Term SC`.
+Unlike general font galleries that show static ASCII-only code snippets, this tool proves exact 2:1 CJK/Latin grid alignment live in the visitor's actual browser using DOM `Range` vertical-border measurement (`≤ 0.05px` drift vs. `0.55–0.62em` reference fonts) alongside real-time local font detection and side-by-side comparison against `Sarasa Term SC`.
 
 ## Operating Context
 
@@ -25,7 +25,7 @@ Used across multiple machines (work and personal computers, macOS and Windows/Li
 ## Capabilities and Constraints
 
 - Zero-build static HTML/CSS/JS deployed directly to GitHub Pages (no bundler, no backend).
-- Complete 44-font catalog: 12 independent `0.500em` fonts, 23 Iosevka cuts (Default, Slab, Curly/ss20, Curly Slab, Charon Mono, and `SS01`–`SS18`), 8 classic coding reference fonts (`0.55–0.60em`), and 1 `Sarasa Term SC` baseline.
+- Complete 46-font catalog: 12 independent `0.500em` fonts, 23 Iosevka cuts (Default, Slab, Curly/ss20, Curly Slab, Charon Mono, and `SS01`–`SS18`), 10 classic coding reference fonts (`0.55–0.62em`), and 1 `Sarasa Term SC` baseline.
 - Theme switcher limited strictly to Day (light) and Night (dark).
 - Bilingual UI strictly Chinese (`zh-CN`) and English (`en`), including bilingual font descriptions and exported lists.
 - Live browser DOM `Range.getBoundingClientRect()` alignment error readout, real-time cross-machine local font detection, lazy-loaded Google Fonts bundles (`classic` & `Noto Sans SC`), and `localStorage`-persisted selections.
@@ -33,7 +33,7 @@ Used across multiple machines (work and personal computers, macOS and Windows/Li
 
 ## Evidence on Hand
 
-- `fonts-data.js`: verified metadata, metrics, Homebrew cask names, and bilingual descriptions for all 44 fonts.
+- `fonts-data.js`: verified metadata, metrics, Homebrew cask names, and bilingual descriptions for all 46 fonts.
 - `styles.css`: verified public CDN `@font-face` rules (jsDelivr Nerd Fonts full-box-drawing TTFs, Iosevka Webfonts WOFF2, Agave, Fairfax, and Google Fonts).
 - `README.md` and `README.zh-CN.md`: bilingual project documentation.
 - No marketing claims, testimonials, or external user counts exist; none may be invented.

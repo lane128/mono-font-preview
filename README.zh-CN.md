@@ -20,16 +20,18 @@
 
 ---
 
-## 收录字体一览（共 44 款）
+## 收录字体一览（共 46 款）
 
 | 分类 | 数量 | 收录字体 |
 | :--- | :---: | :--- |
 | **2:1 独立英文字体（`0.500em`）** | 12 | Agave、Ubuntu Mono (NF)、M PLUS 1 Code、M+ Code Latin 50 (NF)、Inconsolata、InconsolataGo、Ligconsolata、ZedMono (标准版)、Monofur、Lekton (NF)、Terminus (Terminess NF)、Fairfax |
 | **Iosevka 全等宽变体（`0.500em`）** | 23 | Default、Slab、Curly (`ss20`)、Curly Slab、Charon Mono，以及全部 18 套官方 Stylistic Sets（`SS01`–`SS18`：Andale / Anonymous Pro / Consolas / Menlo / Fira / Liberation / Monaco / PragmataPro / Source Code Pro / Envy Code R / X Window / Ubuntu / Lucida / JetBrains / IBM Plex / PT Mono / Recursive / Input Mono） |
-| **经典编程字体对照（`0.55–0.60em`）** | 8 | JetBrains Mono、Fira Code、IBM Plex Mono、Geist Mono、Source Code Pro、Victor Mono、Cascadia Mono、Roboto Mono |
+| **经典编程字体对照（`0.55–0.62em`）** | 10 | JetBrains Mono、Fira Code、IBM Plex Mono、Geist Mono、Google Sans Code、Monaspace Neon、Source Code Pro、Victor Mono、Cascadia Mono、Roboto Mono |
 | **对照基准** | 1 | Sarasa Term SC |
 
 全部 35 款 `0.500em` 英文字体均已在真实 Chromium 浏览器中通过 8 行中英混排框线表格的 DOM `Range.getBoundingClientRect()` 逐行竖线检测（最大列漂移 **`≤ 0.05px`**）。
+
+Google Sans Code 与 GitHub Monaspace Neon 来自 2026 年 12 月点赞的 X 字体帖子。
 
 ---
 
@@ -84,7 +86,7 @@ open index.html
 .
 ├── index.html       # 页面结构与工具栏
 ├── styles.css       # 配色主题、布局样式与 @font-face 声明
-├── fonts-data.js    # 44 款字体元数据目录
+├── fonts-data.js    # 46 款字体元数据目录
 ├── app.js           # 筛选搜索、本机字体探测、DOM 对齐测算与勾选导出
 ├── README.md        # 英文说明（默认）
 └── README.zh-CN.md  # 中文说明
@@ -94,6 +96,7 @@ open index.html
 
 在线字库全部直接加载自开源公共 CDN：
 - [Iosevka Webfonts](https://github.com/iosevka-webfonts)
+- [Monaspace](https://github.com/githubnext/monaspace)（经由 jsDelivr）
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts)（经由 jsDelivr）
 - [Google Fonts](https://fonts.google.com/)
 - [Agave](https://github.com/blobject/agave) 与 [Fairfax](https://github.com/kreativekorp/open-relay)（经由 jsDelivr）

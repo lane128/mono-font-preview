@@ -20,16 +20,18 @@ To match **Sarasa Term SC**'s pixel-perfect 2:1 grid with a standalone English m
 
 ---
 
-## Included Catalog (44 Fonts)
+## Included Catalog (46 Fonts)
 
 | Collection | Count | Fonts |
 | :--- | :---: | :--- |
 | **Independent `0.500em` Fonts** | 12 | Agave, Ubuntu Mono (NF), M PLUS 1 Code, M+ Code Latin 50 (NF), Inconsolata, InconsolataGo, Ligconsolata, ZedMono (Standard), Monofur, Lekton (NF), Terminus (Terminess NF), Fairfax |
 | **Iosevka Full Monospace Family (`0.500em`)** | 23 | Default, Slab, Curly (`ss20`), Curly Slab, Charon Mono, and all 18 Stylistic Sets (`SS01`–`SS18`: Andale, Anonymous Pro, Consolas, Menlo, Fira, Liberation, Monaco, PragmataPro, Source Code Pro, Envy Code R, X Window, Ubuntu, Lucida, JetBrains, IBM Plex, PT Mono, Recursive, Input Mono) |
-| **Classic Coding Reference (`0.55–0.60em`)** | 8 | JetBrains Mono, Fira Code, IBM Plex Mono, Geist Mono, Source Code Pro, Victor Mono, Cascadia Mono, Roboto Mono |
+| **Classic Coding Reference (`0.55–0.62em`)** | 10 | JetBrains Mono, Fira Code, IBM Plex Mono, Geist Mono, Google Sans Code, Monaspace Neon, Source Code Pro, Victor Mono, Cascadia Mono, Roboto Mono |
 | **Baseline** | 1 | Sarasa Term SC |
 
 All 35 `0.500em` English fonts have been verified in Chromium via live DOM `Range.getBoundingClientRect()` checks across 8-row mixed CJK/ASCII box-drawing tables (`≤ 0.05px` max column drift).
+
+Google Sans Code and GitHub Monaspace Neon were added from liked X typeface threads (December 2026).
 
 ---
 
@@ -84,7 +86,7 @@ open index.html   # or serve with any static server
 .
 ├── index.html       # Page layout & controls
 ├── styles.css       # Themes, layout, and @font-face declarations
-├── fonts-data.js    # Structured catalog of 44 fonts
+├── fonts-data.js    # Structured catalog of 46 fonts
 ├── app.js           # Filtering, local detection, DOM drift meter, selection export
 ├── README.md        # English documentation
 └── README.zh-CN.md  # Chinese documentation
@@ -94,6 +96,7 @@ open index.html   # or serve with any static server
 
 Webfonts are streamed directly from public open-source CDNs:
 - [Iosevka Webfonts](https://github.com/iosevka-webfonts)
+- [Monaspace](https://github.com/githubnext/monaspace) (via jsDelivr)
 - [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) (via jsDelivr)
 - [Google Fonts](https://fonts.google.com/)
 - [Agave](https://github.com/blobject/agave) & [Fairfax](https://github.com/kreativekorp/open-relay) (via jsDelivr)
