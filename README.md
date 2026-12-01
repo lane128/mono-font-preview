@@ -1,21 +1,99 @@
 # Mono Font Preview
 
-在线交互式等宽编程字体与 **中英 2:1 严格对齐** 对比预览站（零构建纯静态站点，直接托管于 GitHub Pages，任何电脑打开即用）。
+> Interactive web previewer for monospace programming fonts with **live 2:1 CJK/Latin alignment verification** — zero build step, runs directly on GitHub Pages or locally as static files.
 
-**在线访问：** https://lane128.github.io/mono-font-preview/
+**Live Site:** https://lane128.github.io/mono-font-preview/
 
-## 包含内容（共 44 款）
-- **2:1 严格对齐 · 独立英文字体（12 款）**：Agave、Ubuntu Mono (NF)、M PLUS 1 Code、M+ Code Latin 50 (NF)、Inconsolata、InconsolataGo、Ligconsolata、ZedMono (标准版)、Monofur、Lekton (NF)、Terminus (Terminess NF)、Fairfax
-- **Iosevka 全变体（23 款）**：Default、Slab、Curly (=ss20)、Curly Slab、Charon Mono，以及官方全部 `SS01`–`SS18`
-- **经典编程字体对照（8 款）**：JetBrains Mono、Fira Code、IBM Plex Mono、Geist Mono、Source Code Pro、Victor Mono、Cascadia Mono、Roboto Mono
-- **对照基准**：Sarasa Term SC
+**Languages:** English | [简体中文](./README.zh-CN.md)
 
-## 功能亮点
-- 实时 DOM `Range` 测量中英框线表格的竖线像素误差（`✓ 误差 0.05px` vs `⚠ 漂移`）
-- 跨电脑实时检测本机已装字体，未装的字体自动走公网 CDN 在线渲染
-- 支持按分类切换、关键词搜索、连字开关、中文回退切换（含冬青黑体 / Sarasa / 在线思源黑体 / 苹方 / 微软雅黑）
-- 每张卡片可勾选收藏（`localStorage` 持久化），支持「仅看已选」集中对比与一键导出清单（含 `brew` 命令）
+---
 
-## 新增字体
-1. 若需在线加载，在 `styles.css` 中添加 `@font-face`（或 Google Fonts 链接）
-2. 在 `fonts-data.js` 的 `FONT_CATALOG` 数组中追加一条对象并 `git push` 即可自动更新站点。
+## Why This Exists
+
+Standard CJK glyphs (e.g. Source Han Sans, Hiragino Sans GB, Sarasa Gothic) have an advance width of **`1.000em`**. Most popular Western coding fonts (JetBrains Mono, Fira Code, IBM Plex Mono, SF Mono, Geist Mono, etc.) sit around **`0.55–0.64em`**, so `2 × Latin ≠ 1 × CJK` — causing box-drawing tables (`┌─┬│`) and mixed CJK/ASCII terminal layouts to misalign.
+
+To match **Sarasa Term SC**'s pixel-perfect 2:1 grid with a standalone English monospace font, **both** conditions must hold:
+1. ASCII advance width = **`0.500em`** (`500/1000`, `1024/2048`, `600/1200`, etc.)
+2. Box-drawing glyphs (`U+2500..U+257F`, e.g. `─ │ ┌`) = **`0.500em`**
+
+> **macOS Fallback Tip:** In Chromium/CoreText, `PingFang SC` renders slightly wider than `1.000em` (~`1.005em`), introducing `1–2px` drift on long lines. Pairing any `0.500em` English font with **`Hiragino Sans GB`** (built into macOS) or **`Sarasa Term SC`** achieves **`≤ 0.05px`** zero-drift alignment across all rows.
+
+---
+
+## Included Catalog (44 Fonts)
+
+| Collection | Count | Fonts |
+| :--- | :---: | :--- |
+| **Independent `0.500em` Fonts** | 12 | Agave, Ubuntu Mono (NF), M PLUS 1 Code, M+ Code Latin 50 (NF), Inconsolata, InconsolataGo, Ligconsolata, ZedMono (Standard), Monofur, Lekton (NF), Terminus (Terminess NF), Fairfax |
+| **Iosevka Full Monospace Family (`0.500em`)** | 23 | Default, Slab, Curly (`ss20`), Curly Slab, Charon Mono, and all 18 Stylistic Sets (`SS01`–`SS18`: Andale, Anonymous Pro, Consolas, Menlo, Fira, Liberation, Monaco, PragmataPro, Source Code Pro, Envy Code R, X Window, Ubuntu, Lucida, JetBrains, IBM Plex, PT Mono, Recursive, Input Mono) |
+| **Classic Coding Reference (`0.55–0.60em`)** | 8 | JetBrains Mono, Fira Code, IBM Plex Mono, Geist Mono, Source Code Pro, Victor Mono, Cascadia Mono, Roboto Mono |
+| **Baseline** | 1 | Sarasa Term SC |
+
+All 35 `0.500em` English fonts have been verified in Chromium via live DOM `Range.getBoundingClientRect()` checks across 8-row mixed CJK/ASCII box-drawing tables (`≤ 0.05px` max column drift).
+
+---
+
+## Features
+
+- **Live Alignment Meter:** Measures actual rendered vertical border (`┌ │ ├ └ ┬ ┼ ┴ ┐ ┤ ┘`) pixel drift in the browser (`✓ 误差 0.05px` vs `⚠ 漂移`).
+- **Cross-Machine Local Detection:** Automatically detects which fonts are already installed on the current device; uninstalled fonts render live via public CDNs (lazy-loaded per tab).
+- **5 Preview Presets:** CJK/Latin box-drawing table, Iosevka SS glyph diff (`a g i j l f r t y Q G 0O 1lI 347 $%&@*~`), terminal code output, ambiguous glyphs, and custom editable text.
+- **Interactive Controls:** Category tabs, live keyword search, OpenType ligature toggle (`calt`), CJK fallback selector (`Hiragino Sans GB` / `Sarasa Term SC` / online `Noto Sans SC` / `PingFang SC` / `Microsoft YaHei`), font size & line-height sliders, 3 themes (Catppuccin Mocha / GitHub Dark / Light), and 1/2-column layout.
+- **Shortlist & Export:** Checkbox on every card (`localStorage` persisted), "Selected Only" comparison view, sticky bottom dock, and one-click export of selected fonts with `brew install --cask` commands.
+
+---
+
+## Local Usage
+
+No build tools or dependencies required:
+
+```bash
+git clone https://github.com/lane128/mono-font-preview.git
+cd mono-font-preview
+open index.html   # or serve with any static server
+```
+
+---
+
+## Adding a New Font
+
+1. If the font needs web loading, add its `@font-face` rule in [`styles.css`](./styles.css) (or a Google Fonts `<link>` in [`index.html`](./index.html)).
+2. Append an entry to `window.FONT_CATALOG` in [`fonts-data.js`](./fonts-data.js):
+
+```js
+{
+  name: "My Mono Font",
+  cat: "indep",           // "indep" | "iosevka" | "classic" | "baseline"
+  section: "indep",       // "indep" | "iosevka-struct" | "iosevka-ss" | "classic" | "baseline"
+  latin: "'My Mono Font', 'My Mono Web'",
+  localCheck: ["My Mono Font"],
+  metrics: "0.500em",
+  desc: "Short description of glyph character and alignment.",
+  brew: "brew install --cask font-my-mono",
+  tags: "keywords for search"
+}
+```
+
+3. Commit and push to `main` — GitHub Pages updates automatically.
+
+---
+
+## Project Structure
+
+```text
+.
+├── index.html       # Page layout & controls
+├── styles.css       # Themes, layout, and @font-face declarations
+├── fonts-data.js    # Structured catalog of 44 fonts
+├── app.js           # Filtering, local detection, DOM drift meter, selection export
+├── README.md        # English documentation
+└── README.zh-CN.md  # Chinese documentation
+```
+
+## Font CDN Sources
+
+Webfonts are streamed directly from public open-source CDNs:
+- [Iosevka Webfonts](https://github.com/iosevka-webfonts)
+- [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) (via jsDelivr)
+- [Google Fonts](https://fonts.google.com/)
+- [Agave](https://github.com/blobject/agave) & [Fairfax](https://github.com/kreativekorp/open-relay) (via jsDelivr)
