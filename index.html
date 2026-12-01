@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mono Font Preview · 等宽编程字体与 2:1 对齐在线对比</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600;700&family=Geist+Mono:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;700&family=Roboto+Mono:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Victor+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="mocha">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Mono Font Preview</span>
+        <span class="brand-sub">等宽字体 &amp; 中英 2:1 实时对齐实验室</span>
+      </div>
+      <div class="tabs" id="catTabs" role="tablist">
+        <button class="active" data-cat="indep" role="tab">2:1 独立英文字体 <span class="tab-n" data-count="indep"></span></button>
+        <button data-cat="iosevka" role="tab">Iosevka 全变体 <span class="tab-n" data-count="iosevka"></span></button>
+        <button data-cat="classic" role="tab">经典编程对照 <span class="tab-n" data-count="classic"></span></button>
+        <button data-cat="all" role="tab">全部 <span class="tab-n" data-count="all"></span></button>
+      </div>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="搜索字体 / 风格（如 Pragmata / 衬线 / SS14）…" aria-label="搜索字体" />
+      </div>
+    </div>
+
+    <div class="topbar-row controls-row">
+      <div class="toolbar-group">
+        <div class="seg" id="presetSeg">
+          <button class="active" data-preset="cjk">中英混排</button>
+          <button data-preset="diff">SS 差异字形</button>
+          <button data-preset="orca">终端代码</button>
+          <button data-preset="glyphs">易混字符</button>
+          <button data-preset="custom">自定义</button>
+        </div>
+        <button class="toggle-btn active" id="ligBtn">连字: 开</button>
+        <button class="toggle-btn" id="onlySelectedBtn">仅看已选 (<span id="topSelectedCount">0</span>)</button>
+      </div>
+
+      <div class="toolbar-group">
+        <label class="control">中文回退
+          <select id="cjkSelect">
+            <option value="'Hiragino Sans GB', 'Noto Sans SC'" selected>冬青黑体 GB（macOS 0.05px）</option>
+            <option value="'Sarasa Term SC', 'Noto Sans SC'">Sarasa Term SC（全平台 0.05px）</option>
+            <option value="'Noto Sans SC'">Noto Sans SC（在线思源黑体）</option>
+            <option value="'PingFang SC', 'Noto Sans SC'">PingFang SC（苹方 ~1.005em）</option>
+            <option value="'Microsoft YaHei', 'Noto Sans SC'">微软雅黑（Windows）</option>
+          </select>
+        </label>
+        <label class="control">字号
+          <input id="sizeRange" type="range" min="11" max="20" step="0.5" value="14" />
+          <span class="val" id="sizeVal">14px</span>
+        </label>
+        <label class="control">行高
+          <input id="lhRange" type="range" min="1.2" max="1.8" step="0.05" value="1.5" />
+          <span class="val" id="lhVal">1.50</span>
+        </label>
+        <div class="seg" id="themeSeg">
+          <button class="active" data-theme="mocha">Mocha</button>
+          <button data-theme="github">GitHub</button>
+          <button data-theme="light">浅色</button>
+        </div>
+        <div class="seg" id="colSeg">
+          <button class="active" data-cols="2">双栏</button>
+          <button data-cols="1">单栏</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="tip-bar" id="tipBar">
+      <strong>说明：</strong>标准中文字宽为 <code>1.000em</code>，只有 <code>ASCII = 0.500em</code> 且 <code>制表符 ─│┌ = 0.500em</code> 的英文字体才能像 Sarasa Term SC 一样做到 <strong>2:1 零漂移对齐</strong>。
+      每张卡片会实时测量当前浏览器内的竖线像素误差并自动检测本机安装状态；勾选喜欢的字体后可在底部一键导出清单。
+    </div>
+
+    <div class="custom-editor" id="customEditor">
+      <textarea id="customInput">┌────────────────┬──────────┬──────────┐
+│ 服务名称       │ 状态     │ 延迟     │
+├────────────────┼──────────┼──────────┤
+│ api-gateway    │ 运行中   │   18.4ms │
+│ 中英a1混排测试 │ OK正常   │    9.2ms │
+└────────────────┴──────────┴──────────┘</textarea>
+    </div>
+
+    <div id="sectionsMount"></div>
+
+    <section class="export-panel" id="exportPanel">
+      <div class="export-head">
+        <h3>已选字体输出清单（可直接复制发给 AI 或保存备忘）</h3>
+        <div class="export-actions">
+          <button class="btn-ghost" id="clearBtnPanel">清空勾选</button>
+          <button class="btn-primary" id="copyExportBtn" disabled>复制已选清单</button>
+        </div>
+      </div>
+      <textarea class="export-output" id="exportOutput" readonly placeholder="勾选任意字体卡片后，这里会自动生成选中清单与 brew 安装命令…"></textarea>
+    </section>
+
+    <footer class="footer-bar">
+      <div>
+        <strong>延伸：</strong>付费 0.500em 标杆 <strong>PragmataPro</strong> · 或用官方工具自定专属 Iosevka 变体
+      </div>
+      <div class="footer-links">
+        <a href="https://typeof.net/Iosevka/customizer" target="_blank" rel="noreferrer">Iosevka 在线定制器 ↗</a>
+        <a href="https://fsd.it/shop/fonts/pragmatapro/" target="_blank" rel="noreferrer">PragmataPro 官网 ↗</a>
+        <a href="https://github.com/lane128/mono-font-preview" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="dock empty" id="selectionDock">
+    <div class="dock-left">
+      <span class="dock-count" id="dockCount">已选 0 款</span>
+      <div class="dock-chips" id="dockChips">
+        <span class="dock-hint">点击卡片左上角勾选框收集心仪字体</span>
+      </div>
+    </div>
+    <div class="dock-right">
+      <button class="btn-ghost" id="jumpExportBtn">查看清单</button>
+      <button class="btn-ghost" id="clearBtnDock" style="display:none;">清空</button>
+      <button class="btn-primary" id="copyDockBtn" disabled>复制已选清单</button>
+    </div>
+  </div>
+
+  <script src="./fonts-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

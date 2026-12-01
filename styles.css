@@ -1,0 +1,398 @@
+/* Full-glyph 0.500em fonts (including U+2500..U+257F box drawing) */
+@font-face { font-family: 'Agave Web'; src: url('https://cdn.jsdelivr.net/gh/blobject/agave@master/dist/Agave-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Agave Web'; src: url('https://cdn.jsdelivr.net/gh/blobject/agave@master/dist/Agave-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'UbuntuMono NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/UbuntuMono/UbuntuMonoNerdFontMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'UbuntuMono NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/UbuntuMono/UbuntuMonoNerdFontMono-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'MPlusCode50 NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/MPlus/M_Plus_code_latin50/M+CodeLat50NerdFontMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'MPlusCode50 NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/MPlus/M_Plus_code_latin50/M+CodeLat50NerdFontMono-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'Inconsolata NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Inconsolata/InconsolataNerdFontMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Inconsolata NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Inconsolata/InconsolataNerdFontMono-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'InconsolataGo Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/InconsolataGo/InconsolataGoNerdFontMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'InconsolataGo Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/InconsolataGo/InconsolataGoNerdFontMono-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'Monofur Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Monofur/MonofurNerdFontMono-Regular.ttf') format('truetype'); font-weight: 400 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'Lekton NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Lekton/LektonNerdFontMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Lekton NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Lekton/LektonNerdFontMono-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'Terminess NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Terminus/TerminessNerdFontMono-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Terminess NF Web'; src: url('https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@master/patched-fonts/Terminus/TerminessNerdFontMono-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+
+@font-face { font-family: 'Fairfax Web'; src: url('https://cdn.jsdelivr.net/gh/kreativekorp/open-relay@master/Fairfax/Fairfax.ttf') format('truetype'); font-weight: 400 700; font-style: normal; font-display: swap; }
+
+/* Iosevka base & structural variants */
+@font-face { font-family: 'Iosevka Base Web'; src: url('https://iosevka-webfonts.github.io/iosevka/woff2/iosevka-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Base Web'; src: url('https://iosevka-webfonts.github.io/iosevka/woff2/iosevka-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Base Web'; src: url('https://iosevka-webfonts.github.io/iosevka/woff2/iosevka-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka Slab Web'; src: url('https://iosevka-webfonts.github.io/iosevka-slab/woff2/iosevka-slab-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Slab Web'; src: url('https://iosevka-webfonts.github.io/iosevka-slab/woff2/iosevka-slab-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Slab Web'; src: url('https://iosevka-webfonts.github.io/iosevka-slab/woff2/iosevka-slab-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka Curly Web'; src: url('https://iosevka-webfonts.github.io/iosevka-curly/woff2/iosevka-curly-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Curly Web'; src: url('https://iosevka-webfonts.github.io/iosevka-curly/woff2/iosevka-curly-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Curly Web'; src: url('https://iosevka-webfonts.github.io/iosevka-curly/woff2/iosevka-curly-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka Curly Slab Web'; src: url('https://iosevka-webfonts.github.io/iosevka-curly-slab/woff2/iosevka-curly-slab-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Curly Slab Web'; src: url('https://iosevka-webfonts.github.io/iosevka-curly-slab/woff2/iosevka-curly-slab-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka Curly Slab Web'; src: url('https://iosevka-webfonts.github.io/iosevka-curly-slab/woff2/iosevka-curly-slab-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+/* Iosevka SS01 - SS18 */
+@font-face { font-family: 'Iosevka SS01 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss01/woff2/iosevka-ss01-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS01 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss01/woff2/iosevka-ss01-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS01 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss01/woff2/iosevka-ss01-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS02 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss02/woff2/iosevka-ss02-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS02 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss02/woff2/iosevka-ss02-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS02 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss02/woff2/iosevka-ss02-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS03 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss03/woff2/iosevka-ss03-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS03 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss03/woff2/iosevka-ss03-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS03 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss03/woff2/iosevka-ss03-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS04 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss04/woff2/iosevka-ss04-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS04 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss04/woff2/iosevka-ss04-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS04 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss04/woff2/iosevka-ss04-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS05 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss05/woff2/iosevka-ss05-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS05 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss05/woff2/iosevka-ss05-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS05 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss05/woff2/iosevka-ss05-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS06 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss06/woff2/iosevka-ss06-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS06 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss06/woff2/iosevka-ss06-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS06 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss06/woff2/iosevka-ss06-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS07 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss07/woff2/iosevka-ss07-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS07 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss07/woff2/iosevka-ss07-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS07 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss07/woff2/iosevka-ss07-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS08 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss08/woff2/iosevka-ss08-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS08 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss08/woff2/iosevka-ss08-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS08 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss08/woff2/iosevka-ss08-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS09 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss09/woff2/iosevka-ss09-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS09 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss09/woff2/iosevka-ss09-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS09 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss09/woff2/iosevka-ss09-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS10 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss10/woff2/iosevka-ss10-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS10 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss10/woff2/iosevka-ss10-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS10 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss10/woff2/iosevka-ss10-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS11 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss11/woff2/iosevka-ss11-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS11 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss11/woff2/iosevka-ss11-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS11 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss11/woff2/iosevka-ss11-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS12 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss12/woff2/iosevka-ss12-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS12 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss12/woff2/iosevka-ss12-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS12 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss12/woff2/iosevka-ss12-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS13 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss13/woff2/iosevka-ss13-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS13 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss13/woff2/iosevka-ss13-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS13 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss13/woff2/iosevka-ss13-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS14 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss14/woff2/iosevka-ss14-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS14 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss14/woff2/iosevka-ss14-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS14 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss14/woff2/iosevka-ss14-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS15 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss15/woff2/iosevka-ss15-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS15 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss15/woff2/iosevka-ss15-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS15 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss15/woff2/iosevka-ss15-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS16 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss16/woff2/iosevka-ss16-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS16 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss16/woff2/iosevka-ss16-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS16 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss16/woff2/iosevka-ss16-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS17 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss17/woff2/iosevka-ss17-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS17 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss17/woff2/iosevka-ss17-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS17 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss17/woff2/iosevka-ss17-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+@font-face { font-family: 'Iosevka SS18 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss18/woff2/iosevka-ss18-regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS18 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss18/woff2/iosevka-ss18-bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Iosevka SS18 Web'; src: url('https://iosevka-webfonts.github.io/iosevka-ss18/woff2/iosevka-ss18-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+:root {
+  --bg: #11111b;
+  --surface: #181825;
+  --card: #1e1e2e;
+  --card-border: #313244;
+  --text: #cdd6f4;
+  --subtext: #a6adc8;
+  --muted: #6c7086;
+  --accent: #89b4fa;
+  --green: #a6e3a1;
+  --red: #f38ba8;
+  --yellow: #f9e2af;
+  --mauve: #cba6f7;
+  --peach: #fab387;
+  --teal: #94e2d5;
+  --badge-bg: #262637;
+  --term-bg: #181825;
+  --font-size: 14px;
+  --line-height: 1.5;
+}
+
+[data-theme="github"] {
+  --bg: #0d1117; --surface: #161b22; --card: #0d1117; --card-border: #30363d;
+  --text: #e6edf3; --subtext: #8b949e; --muted: #6e7681; --accent: #58a6ff;
+  --green: #3fb950; --red: #ff7b72; --yellow: #d29922; --mauve: #d2a8ff;
+  --peach: #ffa657; --teal: #79c0ff; --badge-bg: #21262d; --term-bg: #161b22;
+}
+
+[data-theme="light"] {
+  --bg: #eff1f5; --surface: #e6e9ef; --card: #ffffff; --card-border: #ccd0da;
+  --text: #4c4f69; --subtext: #5c5f77; --muted: #8c8fa1; --accent: #1e66f5;
+  --green: #40a02b; --red: #d20f39; --yellow: #df8e1d; --mauve: #8839ef;
+  --peach: #fe640b; --teal: #179299; --badge-bg: #dce0e8; --term-bg: #f8f9fc;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 116px;
+}
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 10px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.topbar-row {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.brand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.brand-sub { font-size: 12px; font-weight: 400; color: var(--muted); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button {
+  border: 1px solid var(--card-border); background: var(--badge-bg); color: var(--subtext);
+  font-size: 12.5px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s;
+}
+.tabs button:hover { border-color: var(--accent); color: var(--text); }
+.tabs button.active {
+  background: color-mix(in srgb, var(--accent) 16%, var(--card));
+  border-color: var(--accent); color: var(--text); font-weight: 600;
+}
+.tab-n { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tabs button.active .tab-n { color: var(--accent); }
+
+.search-wrap input {
+  width: 240px; max-width: 100%;
+  background: var(--badge-bg); color: var(--text);
+  border: 1px solid var(--card-border); border-radius: 8px;
+  padding: 6px 11px; font-size: 12.5px; outline: none;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.control {
+  display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--subtext);
+  background: var(--badge-bg); padding: 5px 10px; border-radius: 8px; border: 1px solid var(--card-border);
+}
+.control input[type="range"] { width: 66px; accent-color: var(--accent); cursor: pointer; }
+.control select { background: transparent; color: var(--text); border: none; font-size: 12px; font-weight: 500; outline: none; cursor: pointer; }
+.control .val { color: var(--text); font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; font-weight: 500; }
+
+.seg { display: inline-flex; background: var(--badge-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 2px; gap: 2px; }
+.seg button {
+  border: none; background: transparent; color: var(--subtext); font-size: 12px;
+  padding: 4px 10px; border-radius: 6px; cursor: pointer; transition: background 0.15s, color 0.15s;
+}
+.seg button.active { background: var(--card); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+
+.toggle-btn {
+  border: 1px solid var(--card-border); background: var(--badge-bg); color: var(--subtext);
+  font-size: 12px; padding: 5px 10px; border-radius: 8px; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+}
+.toggle-btn.active {
+  border-color: var(--accent); color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--badge-bg));
+  font-weight: 600;
+}
+
+.container { max-width: 1440px; margin: 0 auto; padding: 18px 20px; }
+
+.tip-bar {
+  background: color-mix(in srgb, var(--accent) 7%, var(--card));
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--card-border));
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 18px;
+  font-size: 12.5px; line-height: 1.6; color: var(--subtext);
+}
+.tip-bar strong { color: var(--text); }
+.tip-bar code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--badge-bg); padding: 1px 5px; border-radius: 4px; color: var(--teal); font-size: 12px;
+}
+
+.section-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.section-head h2 { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; color: var(--subtext); }
+.section-head span { font-size: 12px; color: var(--muted); }
+
+.custom-editor { display: none; margin-bottom: 16px; }
+.custom-editor.open { display: block; }
+.custom-editor textarea {
+  width: 100%; min-height: 100px; background: var(--card); color: var(--text);
+  border: 1px solid var(--card-border); border-radius: 10px; padding: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; line-height: 1.5; resize: vertical;
+}
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 26px; }
+.grid.single { grid-template-columns: 1fr; }
+@media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+.empty-state {
+  background: var(--card); border: 1px dashed var(--card-border); border-radius: 12px;
+  padding: 36px 20px; text-align: center; color: var(--muted); font-size: 13.5px; margin-bottom: 26px;
+}
+
+.card {
+  background: var(--card); border: 1.5px solid var(--card-border); border-radius: 12px;
+  overflow: hidden; display: flex; flex-direction: column;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.card.baseline { border-style: dashed; }
+.card.selected {
+  border-style: solid; border-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 6px 20px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.card-head {
+  padding: 12px 14px; border-bottom: 1px solid var(--card-border);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+}
+.card-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+
+.pick-label { display: inline-flex; align-items: center; justify-content: center; padding-top: 2px; cursor: pointer; flex-shrink: 0; }
+.pick-cb {
+  appearance: none; -webkit-appearance: none;
+  width: 18px; height: 18px; margin: 0; border-radius: 5px; border: 1.5px solid var(--muted);
+  background: var(--badge-bg); cursor: pointer; display: grid; place-content: center;
+  transition: background 0.12s, border-color 0.12s;
+}
+.pick-cb:hover { border-color: var(--accent); }
+.pick-cb:checked { background: var(--accent); border-color: var(--accent); }
+.pick-cb:checked::after {
+  content: ""; width: 5px; height: 9px;
+  border: solid #11111b; border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg) translate(-0.5px, -1px);
+}
+
+.card-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.card-title { font-size: 15px; font-weight: 600; color: var(--text); cursor: pointer; }
+.card-title:hover { color: var(--accent); }
+
+.pill {
+  font-size: 11px; padding: 2px 7px; border-radius: 999px;
+  background: var(--badge-bg); color: var(--subtext); border: 1px solid var(--card-border);
+  font-variant-numeric: tabular-nums;
+}
+.pill.installed { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); background: color-mix(in srgb, var(--green) 12%, transparent); }
+.pill.web { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.pill.loaded { color: var(--green); border-color: color-mix(in srgb, var(--green) 35%, transparent); background: color-mix(in srgb, var(--green) 10%, transparent); }
+.pill.fallback { color: var(--yellow); border-color: color-mix(in srgb, var(--yellow) 35%, transparent); background: color-mix(in srgb, var(--yellow) 10%, transparent); }
+.pill.metric { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 30%, transparent); background: color-mix(in srgb, var(--teal) 9%, transparent); }
+.pill.code { color: var(--mauve); border-color: color-mix(in srgb, var(--mauve) 35%, transparent); background: color-mix(in srgb, var(--mauve) 10%, transparent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.card-desc { margin-top: 4px; font-size: 12px; color: var(--subtext); line-height: 1.45; }
+
+.copy-btn {
+  flex-shrink: 0; border: 1px solid var(--card-border); background: var(--badge-bg); color: var(--text);
+  font-size: 11px; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; transition: border-color 0.15s;
+}
+.copy-btn:hover { border-color: var(--accent); }
+
+.term {
+  background: var(--term-bg); padding: 16px 18px;
+  font-size: var(--font-size); line-height: var(--line-height);
+  white-space: pre; overflow-x: auto; flex: 1;
+  font-variant-ligatures: contextual; font-synthesis-weight: none;
+}
+body.no-ligatures .term { font-variant-ligatures: none; font-feature-settings: "calt" 0, "liga" 0; }
+
+.c-blue { color: var(--accent); }
+.c-mauve { color: var(--mauve); }
+.c-green { color: var(--green); }
+.c-red { color: var(--red); }
+.c-yellow { color: var(--yellow); }
+.c-teal { color: var(--teal); }
+.c-muted { color: var(--muted); }
+.pass { background: var(--green); color: #11111b; font-weight: 700; padding: 0 5px; border-radius: 3px; }
+.italic { font-style: italic; }
+.bold { font-weight: 700; }
+
+.export-panel {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
+  padding: 16px 18px; margin-bottom: 18px;
+}
+.export-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.export-head h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--text); }
+.export-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn-primary {
+  border: none; background: var(--accent); color: #11111b; font-weight: 600;
+  font-size: 12px; padding: 7px 14px; border-radius: 8px; cursor: pointer;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-ghost {
+  border: 1px solid var(--card-border); background: var(--badge-bg); color: var(--subtext);
+  font-size: 12px; padding: 6px 12px; border-radius: 8px; cursor: pointer;
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+.export-output {
+  width: 100%; min-height: 112px; background: var(--term-bg); color: var(--text);
+  border: 1px solid var(--card-border); border-radius: 8px; padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.55; resize: vertical;
+}
+
+.footer-bar {
+  background: var(--card); border: 1px solid var(--card-border); border-radius: 12px;
+  padding: 13px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 10px; font-size: 12.5px; color: var(--subtext);
+}
+.footer-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer-links a {
+  color: var(--accent); text-decoration: none; background: var(--badge-bg);
+  border: 1px solid var(--card-border); padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 500;
+}
+.footer-links a:hover { border-color: var(--accent); }
+
+.dock {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  z-index: 30; width: min(1020px, calc(100vw - 28px));
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--card-border));
+  border-radius: 14px; padding: 10px 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.dock.empty { border-color: var(--card-border); }
+.dock-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; flex: 1; }
+.dock-count { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+.dock-hint { font-size: 12px; color: var(--muted); }
+.dock-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--badge-bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  padding: 2px 8px; border-radius: 999px;
+}
+.chip button { border: none; background: transparent; color: inherit; cursor: pointer; font-size: 13px; line-height: 1; padding: 0; opacity: 0.75; }
+.chip button:hover { opacity: 1; }
+.dock-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
