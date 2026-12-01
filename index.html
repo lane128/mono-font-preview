@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Mono Font Preview · 等宽字体与 2:1 对齐实测台</title>
 <meta name="description" content="44 款精选等宽编程字体在线实测：严格 0.500em 与 Sarasa Term SC 同屏 2:1 中英框线对齐校验、本机安装检测与 Homebrew 一键命令生成。" />
-<meta name="theme-color" content="#1c2d5a" />
+<meta name="theme-color" content="#f4efe4" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Mono Font Preview · 等宽字体与 2:1 对齐实测台" />
 <meta property="og:description" content="44 款等宽字体与 Iosevka SS01–SS18 实时 2:1 中英混排对齐实测工具。" />
@@ -17,8 +17,20 @@
 <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-theme="light">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("mono_gallery_theme");
+        const theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+        document.body.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#101933" : "#f4efe4");
+      } catch {}
+    })();
+  </script>
   <a class="skip-link" href="#mainWorkspace" data-i18n="skipToMain">跳至主内容</a>
-  <div class="mobile-bar" aria-label="Mobile navigation">
+  <header class="mobile-bar" aria-label="Mobile navigation">
     <div class="mobile-brand">
       <button class="icon-btn rail-trigger" id="mobileMenuBtn" type="button" aria-label="Toggle controls" aria-expanded="false" aria-controls="appRail">
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
@@ -32,7 +44,7 @@
       <button class="mobile-pill" id="mobileLangBtn" type="button"></button>
       <button class="mobile-pill" id="mobileThemeBtn" type="button" aria-label="Toggle theme"></button>
     </div>
-  </div>
+  </header>
   <div class="rail-backdrop" id="railBackdrop" aria-hidden="true"></div>
 
   <div class="app-shell">
@@ -60,14 +72,14 @@
         <div class="rail-switches">
           <div class="slide-seg" id="themeSeg" data-pos="0" role="group" aria-label="Theme">
             <span class="slide-thumb" aria-hidden="true"></span>
-            <button type="button" data-theme-val="light" class="active">
+            <button type="button" data-theme-val="light" class="active" aria-pressed="true">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
                 <circle cx="8" cy="8" r="2.8" />
                 <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
               </svg>
               <span data-i18n="themeLight"></span>
             </button>
-            <button type="button" data-theme-val="dark">
+            <button type="button" data-theme-val="dark" aria-pressed="false">
               <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
                 <path d="M13 9.7A5.2 5.2 0 0 1 6.3 3a5.3 5.3 0 1 0 6.7 6.7Z" />
               </svg>
@@ -77,8 +89,8 @@
 
           <div class="slide-seg" id="langSeg" data-pos="0" role="group" aria-label="Language">
             <span class="slide-thumb" aria-hidden="true"></span>
-            <button type="button" data-lang="zh" class="active">中文</button>
-            <button type="button" data-lang="en">EN</button>
+            <button type="button" data-lang="zh" class="active" aria-pressed="true">中文</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
           </div>
         </div>
 
@@ -87,25 +99,25 @@
             <circle cx="7" cy="7" r="4.6" />
             <path d="M10.6 10.6 14 14" />
           </svg>
-          <input class="search-input" id="searchInput" type="search" autocomplete="off" aria-label="Search fonts" />
+          <input class="search-input" id="searchInput" type="search" name="fontSearch" autocomplete="off" aria-label="Search fonts" />
           <kbd class="search-kbd" aria-hidden="true">/</kbd>
         </div>
 
-        <nav class="cat-nav" id="catTabs" role="tablist" aria-label="Font categories">
+        <nav class="cat-nav" id="catTabs" aria-label="Font categories">
           <div class="rail-group-label" data-i18n="railCatLabel"></div>
-          <button class="cat-btn active" data-cat="indep" role="tab" aria-selected="true" type="button">
+          <button class="cat-btn active" data-cat="indep" aria-pressed="true" type="button">
             <span data-i18n="catIndep"></span>
             <span class="cat-num" data-count="indep"></span>
           </button>
-          <button class="cat-btn" data-cat="iosevka" role="tab" aria-selected="false" type="button">
+          <button class="cat-btn" data-cat="iosevka" aria-pressed="false" type="button">
             <span data-i18n="catIosevka"></span>
             <span class="cat-num" data-count="iosevka"></span>
           </button>
-          <button class="cat-btn" data-cat="classic" role="tab" aria-selected="false" type="button">
+          <button class="cat-btn" data-cat="classic" aria-pressed="false" type="button">
             <span data-i18n="catClassic"></span>
             <span class="cat-num" data-count="classic"></span>
           </button>
-          <button class="cat-btn" data-cat="all" role="tab" aria-selected="false" type="button">
+          <button class="cat-btn" data-cat="all" aria-pressed="false" type="button">
             <span data-i18n="catAll"></span>
             <span class="cat-num" data-count="all"></span>
           </button>
@@ -147,8 +159,8 @@
           </div>
 
           <div class="toggle-row">
-            <span data-i18n="ligLabel"></span>
-            <button class="chip-switch on" id="ligBtn" type="button" role="switch" aria-checked="true">
+            <span id="ligLabelText" data-i18n="ligLabel"></span>
+            <button class="chip-switch on" id="ligBtn" type="button" role="switch" aria-checked="true" aria-labelledby="ligLabelText">
               <span class="chip-track"><span class="chip-knob"></span></span>
               <span class="chip-state" id="ligState"></span>
             </button>
@@ -156,7 +168,7 @@
 
           <div class="toggle-row">
             <span id="onlySelLabel"></span>
-            <button class="chip-switch" id="onlySelBtn" type="button" role="switch" aria-checked="false">
+            <button class="chip-switch" id="onlySelBtn" type="button" role="switch" aria-checked="false" aria-labelledby="onlySelLabel">
               <span class="chip-track"><span class="chip-knob"></span></span>
               <span class="chip-state" id="onlySelState"></span>
             </button>
@@ -181,11 +193,11 @@
     <main class="workspace" id="mainWorkspace" tabindex="-1">
       <div class="workspace-top">
         <div class="preset-bar" id="presetSeg" role="group" aria-label="Text presets">
-          <button class="active" data-preset="cjk" data-i18n="presetCjk" type="button"></button>
-          <button data-preset="diff" data-i18n="presetDiff" type="button"></button>
-          <button data-preset="code" data-i18n="presetCode" type="button"></button>
-          <button data-preset="glyphs" data-i18n="presetGlyphs" type="button"></button>
-          <button data-preset="custom" data-i18n="presetCustom" type="button"></button>
+          <button class="active" data-preset="cjk" data-i18n="presetCjk" aria-pressed="true" type="button"></button>
+          <button data-preset="diff" data-i18n="presetDiff" aria-pressed="false" type="button"></button>
+          <button data-preset="code" data-i18n="presetCode" aria-pressed="false" type="button"></button>
+          <button data-preset="glyphs" data-i18n="presetGlyphs" aria-pressed="false" type="button"></button>
+          <button data-preset="custom" data-i18n="presetCustom" aria-pressed="false" type="button"></button>
         </div>
 
         <div class="workspace-meta">
@@ -195,8 +207,8 @@
             <span class="tel-item"><span data-i18n="telLocal"></span><strong id="telLocalVal">--</strong></span>
           </div>
           <div class="col-seg" id="colSeg" role="group" aria-label="Layout columns">
-            <button data-cols="1" data-i18n="cols1" type="button"></button>
-            <button class="active" data-cols="2" data-i18n="cols2" type="button"></button>
+            <button data-cols="1" data-i18n="cols1" aria-pressed="false" type="button"></button>
+            <button class="active" data-cols="2" data-i18n="cols2" aria-pressed="true" type="button"></button>
           </div>
         </div>
       </div>
@@ -254,13 +266,14 @@
               </div>
               <div class="pane-acts">
                 <span class="drift-pill" id="stageLeftStat"></span>
-                <button class="stage-pick-btn" id="stageSelectToggle" type="button"></button>
+                <button class="stage-pick-btn" id="stageSelectToggle" type="button" aria-pressed="false"></button>
               </div>
             </div>
             <div class="stage-canvas" id="stageLeftCanvas">
               <div class="stage-sample" id="stageLeftSample"></div>
               <div class="plumb-overlay" id="stageLeftPlumb" aria-hidden="true">
                 <div class="plumb-band"></div>
+                <div class="plumb-edge"></div>
                 <div class="plumb-thread"></div>
                 <span class="plumb-tag"></span>
               </div>
@@ -282,6 +295,7 @@
               <div class="stage-sample" id="stageRightSample"></div>
               <div class="plumb-overlay" id="stageRightPlumb" aria-hidden="true">
                 <div class="plumb-band"></div>
+                <div class="plumb-edge"></div>
                 <div class="plumb-thread"></div>
                 <span class="plumb-tag"></span>
               </div>
@@ -304,9 +318,15 @@
             <button class="btn-primary" id="copyPanelBtn" type="button" disabled></button>
           </div>
         </div>
-        <textarea id="exportOut" readonly></textarea>
+        <textarea id="exportOut" readonly aria-label="已选字体清单与安装命令"></textarea>
       </section>
     </main>
+  </div>
+
+  <div class="sr-only" id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="snackbar" id="snackbar">
+    <span id="snackbarMsg" role="status" aria-live="polite"></span>
+    <button class="snackbar-undo" id="snackbarUndo" type="button"></button>
   </div>
 
   <script src="./fonts-data.js"></script>

@@ -64,6 +64,10 @@
       copiedBrewAll: "已复制命令",
       exportTitle: "已选字体清单与安装命令",
       exportSub: "可直接复制发给 AI 或保存备忘，也可一键复制合并后的 Homebrew 安装命令",
+      exportAria: "已选字体清单与安装命令",
+      clearedNotice: "已清空已选清单，可撤销",
+      undo: "撤销",
+      removeFont: (name) => `从清单移除 ${name}`,
       exportPlaceholder: "勾选上方任意字体后，这里会自动生成包含名称、字宽、本机状态与 brew 命令的清单。",
       emptyFiltered: "当前搜索条件下没有匹配的字体，可尝试清空搜索词或切换「全部精选字体」。",
       emptySelected: "清单还是空的。关闭「仅看已选」后点击任意字卡左上角勾选框即可收集。",
@@ -145,6 +149,10 @@
       copiedBrewAll: "Copied command",
       exportTitle: "Selected fonts & Homebrew install",
       exportSub: "Copy the formatted summary or a combined Homebrew cask installation command",
+      exportAria: "Selected fonts and install commands",
+      clearedNotice: "Shortlist cleared — undo available",
+      undo: "Undo",
+      removeFont: (name) => `Remove ${name} from shortlist`,
       exportPlaceholder: "Check any font above to generate a formatted list with metrics and Homebrew commands.",
       emptyFiltered: "No fonts match your search. Clear the query or switch to All Curated Fonts.",
       emptySelected: "Your shortlist is empty. Turn off Shortlist only to browse and check fonts.",
@@ -180,6 +188,9 @@
   const CLASSIC_GF_URL = "https://fonts.googleapis.com/css2?family=Cascadia+Mono:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;600;700&family=Geist+Mono:wght@400;600;700&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&family=Roboto+Mono:ital,wght@0,400;0,700;1,400&family=Source+Code+Pro:ital,wght@0,400;0,700;1,400&family=Victor+Mono:ital,wght@0,400;0,700;1,400&display=swap";
   const NOTO_SC_GF_URL = "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap";
   const loadedBundles = new Set();
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const prefersReducedMotion = () => motionQuery.matches;
+  const scrollBehavior = () => (prefersReducedMotion() ? "auto" : "smooth");
 
   function ensureBundle(key) {
     if (loadedBundles.has(key)) return;
@@ -246,9 +257,18 @@
   let ligOn = true;
   let plumbOn = true;
   let twoCol = true;
+  let renderedChips = new Set();
+  let lastSelectedCount = 0;
   let stagedFont = STAGE_POOL.find((f) => f.cat === "indep" && checkInstalled(f)) || STAGE_POOL[0];
 
   document.body.dataset.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  updateThemeMeta();
+
+  function updateThemeMeta() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#101933" : "#f4efe4");
+  }
 
   function t() { return I18N[lang]; }
   function familyOf(item) { return item.fixedFamily || `${item.latin}, ${cjk}, monospace`; }
@@ -353,6 +373,13 @@
     }
   }
 
+  const liveStatusEl = document.getElementById("liveStatus");
+  function announce(msg) {
+    if (!liveStatusEl) return;
+    liveStatusEl.textContent = "";
+    setTimeout(() => { liveStatusEl.textContent = msg; }, 40);
+  }
+
   function buildExportText() {
     const d = t();
     const picked = CATALOG.filter((f) => selected.has(f.name));
@@ -387,7 +414,7 @@
     });
   }
 
-  function renderStage() {
+  function renderStage(animateSwap = false) {
     const d = t();
     if (stagedFont.cat === "classic") ensureBundle("classic");
     const html = getPresetHtml();
@@ -401,10 +428,25 @@
 
     const leftEl = document.getElementById("stageLeftSample");
     const rightEl = document.getElementById("stageRightSample");
+    const swap = animateSwap && !prefersReducedMotion();
+    if (swap) {
+      leftEl.classList.add("stage-swap");
+      void leftEl.offsetWidth;
+    } else {
+      leftEl.classList.remove("stage-swap");
+    }
     leftEl.style.fontFamily = familyOf(stagedFont);
     rightEl.style.fontFamily = familyOf(BASELINE);
     leftEl.innerHTML = html;
     rightEl.innerHTML = html;
+    if (swap) {
+      const swapId = (leftEl._swapId = (leftEl._swapId || 0) + 1);
+      const finish = () => {
+        if (leftEl._swapId === swapId) leftEl.classList.remove("stage-swap");
+      };
+      requestAnimationFrame(() => requestAnimationFrame(finish));
+      setTimeout(finish, 240);
+    }
     syncStageSelectBtn();
   }
 
@@ -413,6 +455,7 @@
     const btn = document.getElementById("stageSelectToggle");
     const on = selected.has(stagedFont.name);
     btn.classList.toggle("active", on);
+    btn.setAttribute("aria-pressed", String(on));
     btn.innerHTML = `${on ? CHECK_SVG : PLUS_SVG}<span>${on ? d.stageSelected : d.stageSelect}</span>`;
   }
 
@@ -426,11 +469,19 @@
 
     const themeSeg = document.getElementById("themeSeg");
     themeSeg.dataset.pos = theme === "light" ? "0" : "1";
-    themeSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.themeVal === theme));
+    themeSeg.querySelectorAll("button").forEach((b) => {
+      const on = b.dataset.themeVal === theme;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
 
     const langSeg = document.getElementById("langSeg");
     langSeg.dataset.pos = lang === "zh" ? "0" : "1";
-    langSeg.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+    langSeg.querySelectorAll("button").forEach((b) => {
+      const on = b.dataset.lang === lang;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
 
     document.getElementById("mobileLangBtn").textContent = lang === "zh" ? "EN" : "中文";
     document.getElementById("mobileThemeBtn").innerHTML = theme === "light" ? `${MOON_SVG}<span>${d.themeDark}</span>` : `${SUN_SVG}<span>${d.themeLight}</span>`;
@@ -449,6 +500,8 @@
     document.getElementById("copyPanelBtn").textContent = d.copyList;
     document.getElementById("copyBrewAllBtn").textContent = d.copyBrewAll;
     document.getElementById("exportOut").placeholder = d.exportPlaceholder;
+    document.getElementById("exportOut").setAttribute("aria-label", d.exportAria);
+    document.getElementById("snackbarUndo").textContent = d.undo;
     syncStageSelectBtn();
   }
 
@@ -481,7 +534,15 @@
     const brewCmd = buildBrewOneLiner();
 
     document.getElementById("onlySelLabel").textContent = `${d.onlySelected} (${n})`;
-    document.getElementById("shortlistCount").textContent = String(n);
+    const countEl = document.getElementById("shortlistCount");
+    countEl.textContent = String(n);
+    if (n > lastSelectedCount) {
+      countEl.classList.remove("bump");
+      void countEl.offsetWidth;
+      countEl.classList.add("bump");
+      setTimeout(() => countEl.classList.remove("bump"), 190);
+    }
+    lastSelectedCount = n;
     document.getElementById("railShortlist").classList.toggle("is-empty", n === 0);
     document.getElementById("railCopyBrewBtn").disabled = !brewCmd;
     document.getElementById("copyPanelBtn").disabled = n === 0;
@@ -491,21 +552,29 @@
 
     const chipsEl = document.getElementById("railChips");
     if (n === 0) {
+      renderedChips = new Set();
       chipsEl.innerHTML = `<span class="rail-hint">${d.railHint}</span>`;
     } else {
       chipsEl.innerHTML = "";
       const picked = CATALOG.filter((f) => selected.has(f.name));
+      const nextRendered = new Set(picked.map((f) => f.name));
       picked.slice(0, 4).forEach((f) => {
+        const isNew = !renderedChips.has(f.name);
         const chip = document.createElement("span");
-        chip.className = "rail-chip";
-        chip.innerHTML = `<span>${f.name}</span><button type="button" aria-label="Remove ${f.name}">${CLOSE_SVG}</button>`;
+        chip.className = "rail-chip" + (isNew ? " enter" : "");
+        chip.innerHTML = `<span>${f.name}</span><button type="button" aria-label="${d.removeFont(f.name)}">${CLOSE_SVG}</button>`;
         chip.querySelector("button").addEventListener("click", () => {
           selected.delete(f.name);
           syncSelectionUI();
           if (onlySel) renderList();
         });
         chipsEl.appendChild(chip);
+        if (isNew) {
+          requestAnimationFrame(() => requestAnimationFrame(() => chip.classList.remove("enter")));
+          setTimeout(() => chip.classList.remove("enter"), 120);
+        }
       });
+      renderedChips = nextRendered;
       if (picked.length > 4) {
         const more = document.createElement("span");
         more.className = "rail-chip";
@@ -537,14 +606,12 @@
     overlayEl.classList.toggle("is-warn", !ok);
     if (paneEl) paneEl.classList.add("has-plumb");
 
-    const thread = overlayEl.querySelector(".plumb-thread");
-    const band = overlayEl.querySelector(".plumb-band");
     const tag = overlayEl.querySelector(".plumb-tag");
-    thread.style.left = `${geom.threadX.toFixed(1)}px`;
-    band.style.left = `${geom.threadX.toFixed(1)}px`;
-    band.style.width = ok ? "0px" : `${Math.max(2, geom.driftSpan).toFixed(1)}px`;
-    band.style.display = ok ? "none" : "block";
-    tag.style.left = `${(geom.threadX + (ok ? 0 : geom.driftSpan / 2)).toFixed(1)}px`;
+    const span = ok ? 0 : Math.max(2, geom.driftSpan);
+    overlayEl.style.setProperty("--plumb-x", `${geom.threadX.toFixed(1)}px`);
+    overlayEl.style.setProperty("--plumb-span", String(span));
+    overlayEl.style.setProperty("--plumb-edge-x", `${(geom.threadX + span).toFixed(1)}px`);
+    overlayEl.style.setProperty("--plumb-tag-x", `${(geom.threadX + span / 2).toFixed(1)}px`);
     tag.textContent = ok ? `Δ ${geom.drift.toFixed(2)}px` : `Δ +${geom.drift.toFixed(1)}px`;
   }
 
@@ -576,7 +643,7 @@
       } else {
         fidelityRow.classList.remove("hidden");
         const pct = Math.max(24, Math.round(100 - Math.min(geom.drift, 28) * 2.5));
-        fidelityEl.style.width = `${pct}%`;
+        fidelityEl.style.transform = `scaleX(${(pct / 100).toFixed(3)})`;
         fidelityLbl.textContent = d.fidelityWarn;
       }
     }
@@ -627,8 +694,8 @@
     }, 65);
   }
 
-  function renderList() {
-    renderStage();
+  function renderList(animateStage = false) {
+    renderStage(animateStage);
     const mount = document.getElementById("mount");
     mount.innerHTML = "";
     const d = t();
@@ -648,6 +715,7 @@
     };
 
     const html = getPresetHtml();
+    let uid = 0;
     for (const sec of ["indep", "iosevka-struct", "iosevka-ss", "classic", "baseline"]) {
       const group = items.filter((x) => x.section === sec);
       if (!group.length) continue;
@@ -662,6 +730,7 @@
 
       for (const item of group) {
         const row = document.createElement("article");
+        const pickId = `pick-${uid++}`;
         const isSel = selected.has(item.name);
         const installed = checkInstalled(item);
         const isPinned = stagedFont.name === item.name;
@@ -681,9 +750,9 @@
         row.innerHTML = `
           <div class="row-meta">
             <div class="row-head">
-              <input type="checkbox" class="pick-cb" ${isSel ? "checked" : ""} aria-label="${item.name}" />
+              <input type="checkbox" class="pick-cb" id="${pickId}" ${isSel ? "checked" : ""} aria-label="${item.name}" />
               <div class="row-title-wrap">
-                <span class="row-name">${item.name}</span>
+                <label class="row-name" for="${pickId}">${item.name}</label>
                 ${item.code && item.code !== "baseline" ? `<span class="code-tag">${item.code}</span>` : ""}
               </div>
             </div>
@@ -714,23 +783,29 @@
           if (onlySel) renderList();
         };
         row.querySelector(".pick-cb").addEventListener("change", (e) => toggle(e.target.checked));
-        row.querySelector(".row-name").addEventListener("click", () => toggle());
 
         const pinBtn = row.querySelector(".pin-btn");
         if (pinBtn) {
           pinBtn.addEventListener("click", () => {
             stagedFont = item;
-            renderList();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            renderList(true);
+            window.scrollTo({ top: 0, behavior: scrollBehavior() });
           });
         }
 
         const copyBtn = row.querySelector(".copy-btn");
         if (copyBtn) {
           copyBtn.addEventListener("click", async () => {
-            await copyText(copyBtn.dataset.cmd);
+            const ok = await copyText(copyBtn.dataset.cmd);
+            if (!ok) return;
+            copyBtn.classList.add("is-copied");
             copyBtn.innerHTML = `${CHECK_SVG}<span>${t().copied}</span>`;
-            setTimeout(() => { copyBtn.innerHTML = `${COPY_SVG}<span>${t().copyBrew}</span>`; }, 1400);
+            announce(`${item.name} ${t().copied}`);
+            clearTimeout(copyBtn._copyTimer);
+            copyBtn._copyTimer = setTimeout(() => {
+              copyBtn.classList.remove("is-copied");
+              copyBtn.innerHTML = `${COPY_SVG}<span>${t().copyBrew}</span>`;
+            }, 1400);
           });
         }
 
@@ -745,26 +820,79 @@
     }
   }
 
-  // Mobile drawer controls
+  // Mobile drawer controls (scroll lock + inert while closed + focus handling)
   const railEl = document.getElementById("appRail");
   const backdropEl = document.getElementById("railBackdrop");
   const menuBtn = document.getElementById("mobileMenuBtn");
+  const mobileQuery = window.matchMedia("(max-width: 1020px)");
+
+  const focusableIn = (root) => [...root.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )].filter((el) => el.getClientRects().length > 0);
+
+  const syncDrawerA11y = (open) => {
+    railEl.inert = mobileQuery.matches ? !open : false;
+    document.body.classList.toggle("drawer-open", mobileQuery.matches && open);
+  };
+
   const setDrawer = (open) => {
+    const wasOpen = railEl.classList.contains("open");
+    if (open === wasOpen) { syncDrawerA11y(open); return; }
     railEl.classList.toggle("open", open);
     backdropEl.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      syncDrawerA11y(true);
+      setTimeout(() => {
+        const closeBtn = document.getElementById("railCloseBtn");
+        const target = closeBtn && closeBtn.getClientRects().length ? closeBtn : focusableIn(railEl)[0];
+        if (target) target.focus();
+      }, 30);
+    } else {
+      syncDrawerA11y(false);
+      menuBtn.focus();
+    }
   };
   menuBtn.addEventListener("click", () => setDrawer(!railEl.classList.contains("open")));
   document.getElementById("railCloseBtn").addEventListener("click", () => setDrawer(false));
   backdropEl.addEventListener("click", () => setDrawer(false));
 
+  railEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || !mobileQuery.matches || !railEl.classList.contains("open")) return;
+    const items = focusableIn(railEl);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  mobileQuery.addEventListener("change", () => {
+    if (!mobileQuery.matches) {
+      railEl.classList.remove("open");
+      backdropEl.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }
+    syncDrawerA11y(railEl.classList.contains("open"));
+  });
+  syncDrawerA11y(false);
+
   // Theme & language switches (strictly Day/Night and ZH/EN)
+  const applyTheme = () => {
+    document.body.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("mono_gallery_theme", theme);
+    updateThemeMeta();
+    applyI18n();
+  };
   const setTheme = (next) => {
     if (next === theme) return;
     theme = next;
-    localStorage.setItem("mono_gallery_theme", theme);
-    document.body.dataset.theme = theme;
-    applyI18n();
+    if (document.startViewTransition && !prefersReducedMotion()) {
+      document.startViewTransition(applyTheme);
+    } else {
+      applyTheme();
+    }
   };
   document.getElementById("themeSeg").addEventListener("click", (e) => {
     const btn = e.target.closest("button");
@@ -797,13 +925,17 @@
     document.querySelectorAll("#catTabs button.cat-btn").forEach((b) => {
       const on = b === btn;
       b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", String(on));
+      b.setAttribute("aria-pressed", String(on));
     });
     activeCat = btn.dataset.cat;
     if (activeCat === "classic" || activeCat === "all") ensureBundle("classic");
     if (activeCat === "iosevka" && preset === "cjk") {
       preset = "diff";
-      document.querySelectorAll("#presetSeg button").forEach((b) => b.classList.toggle("active", b.dataset.preset === "diff"));
+      document.querySelectorAll("#presetSeg button").forEach((b) => {
+        const on = b.dataset.preset === "diff";
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
     }
     setDrawer(false);
     renderList();
@@ -814,7 +946,7 @@
     const idx = STAGE_POOL.findIndex((f) => f.name === stagedFont.name);
     const nextIdx = (idx + delta + STAGE_POOL.length) % STAGE_POOL.length;
     stagedFont = STAGE_POOL[nextIdx];
-    renderStage();
+    renderStage(true);
     document.querySelectorAll(".row-item").forEach((r) => {
       const pin = r.querySelector(".pin-btn");
       if (!pin) return;
@@ -830,7 +962,7 @@
     const found = STAGE_POOL.find((f) => f.name === e.target.value);
     if (!found) return;
     stagedFont = found;
-    renderStage();
+    renderStage(true);
     document.querySelectorAll(".row-item").forEach((r) => {
       const pin = r.querySelector(".pin-btn");
       if (!pin) return;
@@ -856,9 +988,11 @@
 
   // Search & keyboard shortcuts
   const searchInput = document.getElementById("searchInput");
+  let searchTimer = null;
   searchInput.addEventListener("input", (e) => {
     query = e.target.value;
-    renderList();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderList, 120);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
@@ -874,8 +1008,11 @@
   document.getElementById("presetSeg").addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    document.querySelectorAll("#presetSeg button").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
+    document.querySelectorAll("#presetSeg button").forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
     preset = btn.dataset.preset;
     document.getElementById("customArea").classList.toggle("open", preset === "custom");
     renderStage();
@@ -935,8 +1072,11 @@
   document.getElementById("colSeg").addEventListener("click", (e) => {
     const btn = e.target.closest("button");
     if (!btn) return;
-    document.querySelectorAll("#colSeg button").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
+    document.querySelectorAll("#colSeg button").forEach((b) => {
+      const on = b === btn;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
     twoCol = btn.dataset.cols === "2";
     document.querySelectorAll(".gallery-list").forEach((l) => l.classList.toggle("two-col", twoCol));
     scheduleMeasure();
@@ -944,18 +1084,32 @@
 
   // Export & shortlist buttons
   const doCopyList = async (btn) => {
-    await copyText(document.getElementById("exportOut").value, document.getElementById("exportOut"));
+    const ok = await copyText(document.getElementById("exportOut").value, document.getElementById("exportOut"));
+    if (!ok) return;
+    btn.classList.add("is-copied");
     btn.textContent = t().copiedList;
-    setTimeout(() => (btn.textContent = t().copyList), 1500);
+    announce(t().copiedList);
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      btn.classList.remove("is-copied");
+      btn.textContent = t().copyList;
+    }, 1500);
   };
   document.getElementById("copyPanelBtn").addEventListener("click", (e) => doCopyList(e.currentTarget));
 
   const doCopyBrew = async (btn, defaultKey, copiedKey) => {
     const cmd = buildBrewOneLiner();
     if (!cmd) return;
-    await copyText(cmd);
+    const ok = await copyText(cmd);
+    if (!ok) return;
+    btn.classList.add("is-copied");
     btn.textContent = t()[copiedKey];
-    setTimeout(() => (btn.textContent = t()[defaultKey]), 1500);
+    announce(t()[copiedKey]);
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      btn.classList.remove("is-copied");
+      btn.textContent = t()[defaultKey];
+    }, 1500);
   };
   document.getElementById("copyBrewAllBtn").addEventListener("click", (e) => doCopyBrew(e.currentTarget, "copyBrewAll", "copiedBrewAll"));
   document.getElementById("railCopyBrewBtn").addEventListener("click", (e) => doCopyBrew(e.currentTarget, "railCopyBrew", "railCopiedBrew"));
@@ -963,13 +1117,38 @@
   document.getElementById("railViewBtn").addEventListener("click", () => {
     setDrawer(false);
     const sec = document.getElementById("exportSec");
-    sec.scrollIntoView({ behavior: "smooth", block: "center" });
+    sec.scrollIntoView({ behavior: scrollBehavior(), block: "center" });
     const ta = document.getElementById("exportOut");
     ta.classList.add("flash");
     setTimeout(() => ta.classList.remove("flash"), 900);
   });
 
+  const snackbarEl = document.getElementById("snackbar");
+  const snackbarMsg = document.getElementById("snackbarMsg");
+  const snackbarUndo = document.getElementById("snackbarUndo");
+  let snackbarTimer = null;
+  let clearedSelection = [];
+  const hideSnackbar = () => {
+    snackbarEl.classList.remove("show");
+    if (snackbarTimer) { clearTimeout(snackbarTimer); snackbarTimer = null; }
+  };
+  const showSnackbar = (msg) => {
+    snackbarMsg.textContent = msg;
+    snackbarUndo.textContent = t().undo;
+    snackbarEl.classList.add("show");
+    if (snackbarTimer) clearTimeout(snackbarTimer);
+    snackbarTimer = setTimeout(hideSnackbar, 6000);
+  };
+  snackbarUndo.addEventListener("click", () => {
+    clearedSelection.forEach((name) => selected.add(name));
+    hideSnackbar();
+    syncSelectionUI();
+    if (onlySel) renderList();
+  });
+
   document.getElementById("clearPanelBtn").addEventListener("click", () => {
+    if (!selected.size) return;
+    clearedSelection = [...selected];
     selected.clear();
     onlySel = false;
     const onlyBtn = document.getElementById("onlySelBtn");
@@ -978,6 +1157,7 @@
     applyI18n();
     syncSelectionUI();
     renderList();
+    showSnackbar(t().clearedNotice);
   });
 
   window.addEventListener("resize", scheduleMeasure);
