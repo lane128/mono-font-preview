@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T14:43:30Z",
+  "title": "Design System: Mono Font Preview",
+  "extensions": {
+    "colorMeta": {
+      "aizome-indigo": {
+        "role": "primary",
+        "displayName": "Aizome Indigo",
+        "canonical": "#1c2d5a",
+        "tonalRamp": [
+          "oklch(16% 0.045 262)",
+          "oklch(24% 0.072 262)",
+          "oklch(32% 0.088 262)",
+          "oklch(42% 0.098 262)",
+          "oklch(54% 0.092 262)",
+          "oklch(68% 0.074 262)",
+          "oklch(83% 0.044 262)",
+          "oklch(95% 0.015 262)"
+        ]
+      },
+      "aizome-deep": {
+        "role": "primary",
+        "displayName": "Aizome Deep",
+        "canonical": "#132044",
+        "tonalRamp": [
+          "oklch(14% 0.042 263)",
+          "oklch(22% 0.068 263)",
+          "oklch(31% 0.084 263)",
+          "oklch(42% 0.090 263)",
+          "oklch(54% 0.082 263)",
+          "oklch(68% 0.064 263)",
+          "oklch(82% 0.038 263)",
+          "oklch(95% 0.012 263)"
+        ]
+      },
+      "aizome-hover": {
+        "role": "primary",
+        "displayName": "Aizome Hover",
+        "canonical": "#273e7a",
+        "tonalRamp": [
+          "oklch(17% 0.052 262)",
+          "oklch(26% 0.084 262)",
+          "oklch(37% 0.105 262)",
+          "oklch(48% 0.112 262)",
+          "oklch(60% 0.102 262)",
+          "oklch(73% 0.078 262)",
+          "oklch(85% 0.046 262)",
+          "oklch(95% 0.016 262)"
+        ]
+      },
+      "aizome-soft": {
+        "role": "primary",
+        "displayName": "Aizome Soft",
+        "canonical": "#e4eaf6",
+        "tonalRamp": [
+          "oklch(16% 0.026 258)",
+          "oklch(27% 0.040 258)",
+          "oklch(39% 0.050 258)",
+          "oklch(52% 0.052 258)",
+          "oklch(65% 0.044 258)",
+          "oklch(78% 0.034 258)",
+          "oklch(89% 0.022 258)",
+          "oklch(96% 0.009 258)"
+        ]
+      },
+      "night-ecru-accent": {
+        "role": "primary",
+        "displayName": "Night Ecru Accent",
+        "canonical": "#e6dfc8",
+        "tonalRamp": [
+          "oklch(17% 0.018 89)",
+          "oklch(28% 0.028 89)",
+          "oklch(40% 0.036 89)",
+          "oklch(53% 0.040 89)",
+          "oklch(66% 0.038 89)",
+          "oklch(78% 0.032 89)",
+          "oklch(89% 0.024 89)",
+          "oklch(96% 0.012 89)"
+        ]
+      },
+      "night-ecru-hover": {
+        "role": "primary",
+        "displayName": "Night Ecru Hover",
+        "canonical": "#f3eee0",
+        "tonalRamp": [
+          "oklch(17% 0.015 89)",
+          "oklch(28% 0.022 89)",
+          "oklch(40% 0.028 89)",
+          "oklch(53% 0.031 89)",
+          "oklch(66% 0.028 89)",
+          "oklch(79% 0.024 89)",
+          "oklch(90% 0.018 89)",
+          "oklch(96% 0.010 89)"
+        ]
+      },
+      "dyer-emerald": {
+        "role": "secondary",
+        "displayName": "Dyer's Emerald",
+        "canonical": "#0e6b4b",
+        "tonalRamp": [
+          "oklch(17% 0.044 162)",
+          "oklch(28% 0.074 162)",
+          "oklch(40% 0.098 162)",
+          "oklch(50% 0.106 162)",
+          "oklch(62% 0.098 162)",
+          "oklch(74% 0.078 162)",
+          "oklch(86% 0.048 162)",
+          "oklch(95% 0.018 162)"
+        ]
+      },
+      "dyer-emerald-soft": {
+        "role": "secondary",
+        "displayName": "Dyer's Emerald Soft",
+        "canonical": "#e1f3eb",
+        "tonalRamp": [
+          "oklch(17% 0.026 162)",
+          "oklch(28% 0.042 162)",
+          "oklch(40% 0.054 162)",
+          "oklch(53% 0.058 162)",
+          "oklch(66% 0.052 162)",
+          "oklch(79% 0.040 162)",
+          "oklch(90% 0.026 162)",
+          "oklch(96% 0.011 162)"
+        ]
+      },
+      "rail-mint": {
+        "role": "secondary",
+        "displayName": "Rail Mint",
+        "canonical": "#63dfb0",
+        "tonalRamp": [
+          "oklch(18% 0.046 164)",
+          "oklch(29% 0.080 164)",
+          "oklch(42% 0.108 164)",
+          "oklch(55% 0.124 164)",
+          "oklch(68% 0.128 164)",
+          "oklch(79% 0.120 164)",
+          "oklch(89% 0.072 164)",
+          "oklch(96% 0.024 164)"
+        ]
+      },
+      "persimmon-ochre": {
+        "role": "secondary",
+        "displayName": "Persimmon Ochre",
+        "canonical": "#b34a0a",
+        "tonalRamp": [
+          "oklch(18% 0.056 48)",
+          "oklch(29% 0.095 48)",
+          "oklch(42% 0.128 48)",
+          "oklch(52% 0.145 48)",
+          "oklch(63% 0.138 48)",
+          "oklch(75% 0.106 48)",
+          "oklch(86% 0.062 48)",
+          "oklch(95% 0.020 48)"
+        ]
+      },
+      "persimmon-ochre-soft": {
+        "role": "secondary",
+        "displayName": "Persimmon Ochre Soft",
+        "canonical": "#fceee3",
+        "tonalRamp": [
+          "oklch(18% 0.030 52)",
+          "oklch(29% 0.046 52)",
+          "oklch(41% 0.058 52)",
+          "oklch(54% 0.062 52)",
+          "oklch(67% 0.054 52)",
+          "oklch(79% 0.042 52)",
+          "oklch(90% 0.028 52)",
+          "oklch(96% 0.014 52)"
+        ]
+      },
+      "night-emerald": {
+        "role": "secondary",
+        "displayName": "Night Emerald",
+        "canonical": "#34d399",
+        "tonalRamp": [
+          "oklch(17% 0.048 162)",
+          "oklch(28% 0.084 162)",
+          "oklch(41% 0.114 162)",
+          "oklch(54% 0.132 162)",
+          "oklch(67% 0.138 162)",
+          "oklch(77% 0.132 162)",
+          "oklch(88% 0.078 162)",
+          "oklch(96% 0.024 162)"
+        ]
+      },
+      "night-amber": {
+        "role": "secondary",
+        "displayName": "Night Amber",
+        "canonical": "#f59e0b",
+        "tonalRamp": [
+          "oklch(19% 0.054 72)",
+          "oklch(31% 0.092 72)",
+          "oklch(44% 0.126 72)",
+          "oklch(57% 0.148 72)",
+          "oklch(69% 0.158 72)",
+          "oklch(78% 0.152 72)",
+          "oklch(88% 0.094 72)",
+          "oklch(96% 0.030 72)"
+        ]
+      },
+      "ecru-ground": {
+        "role": "neutral",
+        "displayName": "Ecru Ground",
+        "canonical": "#f4efe4",
+        "tonalRamp": [
+          "oklch(17% 0.014 85)",
+          "oklch(28% 0.020 85)",
+          "oklch(40% 0.024 85)",
+          "oklch(53% 0.025 85)",
+          "oklch(66% 0.023 85)",
+          "oklch(79% 0.019 85)",
+          "oklch(90% 0.015 85)",
+          "oklch(96% 0.010 85)"
+        ]
+      },
+      "ivory-paper": {
+        "role": "neutral",
+        "displayName": "Ivory Paper",
+        "canonical": "#fbf9f3",
+        "tonalRamp": [
+          "oklch(17% 0.010 85)",
+          "oklch(28% 0.014 85)",
+          "oklch(41% 0.016 85)",
+          "oklch(54% 0.016 85)",
+          "oklch(67% 0.014 85)",
+          "oklch(80% 0.012 85)",
+          "oklch(91% 0.009 85)",
+          "oklch(98% 0.006 85)"
+        ]
+      },
+      "ecru-alt": {
+        "role": "neutral",
+        "displayName": "Ecru Alt",
+        "canonical": "#f0eadc",
+        "tonalRamp": [
+          "oklch(17% 0.016 84)",
+          "oklch(28% 0.022 84)",
+          "oklch(40% 0.026 84)",
+          "oklch(53% 0.027 84)",
+          "oklch(66% 0.025 84)",
+          "oklch(79% 0.021 84)",
+          "oklch(90% 0.017 84)",
+          "oklch(96% 0.010 84)"
+        ]
+      },
+      "ecru-muted": {
+        "role": "neutral",
+        "displayName": "Ecru Muted",
+        "canonical": "#f5f0e5",
+        "tonalRamp": [
+          "oklch(17% 0.013 85)",
+          "oklch(28% 0.019 85)",
+          "oklch(40% 0.023 85)",
+          "oklch(53% 0.024 85)",
+          "oklch(66% 0.022 85)",
+          "oklch(79% 0.018 85)",
+          "oklch(90% 0.014 85)",
+          "oklch(96% 0.009 85)"
+        ]
+      },
+      "linen-selected": {
+        "role": "neutral",
+        "displayName": "Linen Selected",
+        "canonical": "#eaeff9",
+        "tonalRamp": [
+          "oklch(16% 0.024 257)",
+          "oklch(27% 0.034 257)",
+          "oklch(40% 0.042 257)",
+          "oklch(53% 0.044 257)",
+          "oklch(66% 0.040 257)",
+          "oklch(79% 0.030 257)",
+          "oklch(90% 0.020 257)",
+          "oklch(96% 0.009 257)"
+        ]
+      },
+      "ecru-tint": {
+        "role": "neutral",
+        "displayName": "Ecru Tint",
+        "canonical": "#e8e1d1",
+        "tonalRamp": [
+          "oklch(17% 0.018 84)",
+          "oklch(28% 0.026 84)",
+          "oklch(40% 0.031 84)",
+          "oklch(53% 0.033 84)",
+          "oklch(66% 0.030 84)",
+          "oklch(79% 0.025 84)",
+          "oklch(90% 0.020 84)",
+          "oklch(96% 0.010 84)"
+        ]
+      },
+      "indigo-ink": {
+        "role": "neutral",
+        "displayName": "Indigo Ink",
+        "canonical": "#141d34",
+        "tonalRamp": [
+          "oklch(15% 0.032 262)",
+          "oklch(23% 0.045 262)",
+          "oklch(34% 0.052 262)",
+          "oklch(46% 0.052 262)",
+          "oklch(59% 0.046 262)",
+          "oklch(72% 0.036 262)",
+          "oklch(85% 0.022 262)",
+          "oklch(95% 0.008 262)"
+        ]
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#3e4b68",
+        "tonalRamp": [
+          "oklch(16% 0.030 260)",
+          "oklch(27% 0.042 260)",
+          "oklch(38% 0.050 260)",
+          "oklch(49% 0.052 260)",
+          "oklch(62% 0.046 260)",
+          "oklch(75% 0.034 260)",
+          "oklch(87% 0.020 260)",
+          "oklch(95% 0.008 260)"
+        ]
+      },
+      "mist-ink": {
+        "role": "neutral",
+        "displayName": "Mist Ink",
+        "canonical": "#566380",
+        "tonalRamp": [
+          "oklch(17% 0.030 260)",
+          "oklch(28% 0.042 260)",
+          "oklch(39% 0.050 260)",
+          "oklch(51% 0.052 260)",
+          "oklch(63% 0.046 260)",
+          "oklch(76% 0.034 260)",
+          "oklch(87% 0.020 260)",
+          "oklch(95% 0.008 260)"
+        ]
+      },
+      "loom-line": {
+        "role": "neutral",
+        "displayName": "Loom Line",
+        "canonical": "#d3cab7",
+        "tonalRamp": [
+          "oklch(17% 0.018 82)",
+          "oklch(28% 0.025 82)",
+          "oklch(40% 0.030 82)",
+          "oklch(53% 0.032 82)",
+          "oklch(66% 0.030 82)",
+          "oklch(78% 0.026 82)",
+          "oklch(87% 0.020 82)",
+          "oklch(95% 0.009 82)"
+        ]
+      },
+      "loom-line-soft": {
+        "role": "neutral",
+        "displayName": "Loom Line Soft",
+        "canonical": "#e2dac9",
+        "tonalRamp": [
+          "oklch(17% 0.016 83)",
+          "oklch(28% 0.023 83)",
+          "oklch(40% 0.028 83)",
+          "oklch(53% 0.029 83)",
+          "oklch(66% 0.026 83)",
+          "oklch(79% 0.022 83)",
+          "oklch(89% 0.017 83)",
+          "oklch(96% 0.008 83)"
+        ]
+      },
+      "warp-line-strong": {
+        "role": "neutral",
+        "displayName": "Warp Line Strong",
+        "canonical": "#9aa7c2",
+        "tonalRamp": [
+          "oklch(16% 0.026 259)",
+          "oklch(28% 0.038 259)",
+          "oklch(40% 0.046 259)",
+          "oklch(53% 0.048 259)",
+          "oklch(66% 0.045 259)",
+          "oklch(74% 0.040 259)",
+          "oklch(86% 0.026 259)",
+          "oklch(95% 0.009 259)"
+        ]
+      },
+      "rail-ivory": {
+        "role": "neutral",
+        "displayName": "Rail Ivory",
+        "canonical": "#f7f3e9",
+        "tonalRamp": [
+          "oklch(17% 0.012 85)",
+          "oklch(28% 0.017 85)",
+          "oklch(40% 0.020 85)",
+          "oklch(53% 0.020 85)",
+          "oklch(66% 0.018 85)",
+          "oklch(79% 0.015 85)",
+          "oklch(90% 0.012 85)",
+          "oklch(97% 0.008 85)"
+        ]
+      },
+      "rail-periwinkle": {
+        "role": "neutral",
+        "displayName": "Rail Periwinkle",
+        "canonical": "#c2d1ee",
+        "tonalRamp": [
+          "oklch(16% 0.030 258)",
+          "oklch(28% 0.044 258)",
+          "oklch(40% 0.054 258)",
+          "oklch(53% 0.058 258)",
+          "oklch(66% 0.052 258)",
+          "oklch(78% 0.044 258)",
+          "oklch(87% 0.034 258)",
+          "oklch(95% 0.013 258)"
+        ]
+      },
+      "rail-active-ink": {
+        "role": "neutral",
+        "displayName": "Rail Active Ink",
+        "canonical": "#152348",
+        "tonalRamp": [
+          "oklch(15% 0.040 263)",
+          "oklch(24% 0.064 263)",
+          "oklch(35% 0.076 263)",
+          "oklch(47% 0.078 263)",
+          "oklch(59% 0.068 263)",
+          "oklch(73% 0.052 263)",
+          "oklch(85% 0.032 263)",
+          "oklch(95% 0.010 263)"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0c1324",
+        "tonalRamp": [
+          "oklch(14% 0.028 262)",
+          "oklch(21% 0.040 262)",
+          "oklch(31% 0.048 262)",
+          "oklch(43% 0.050 262)",
+          "oklch(56% 0.044 262)",
+          "oklch(70% 0.034 262)",
+          "oklch(84% 0.020 262)",
+          "oklch(95% 0.008 262)"
+        ]
+      },
+      "night-rail": {
+        "role": "neutral",
+        "displayName": "Night Rail",
+        "canonical": "#101933",
+        "tonalRamp": [
+          "oklch(15% 0.036 263)",
+          "oklch(22% 0.052 263)",
+          "oklch(33% 0.064 263)",
+          "oklch(45% 0.066 263)",
+          "oklch(58% 0.058 263)",
+          "oklch(71% 0.044 263)",
+          "oklch(84% 0.026 263)",
+          "oklch(95% 0.009 263)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#131d33",
+        "tonalRamp": [
+          "oklch(15% 0.032 262)",
+          "oklch(23% 0.046 262)",
+          "oklch(34% 0.054 262)",
+          "oklch(46% 0.056 262)",
+          "oklch(59% 0.048 262)",
+          "oklch(72% 0.036 262)",
+          "oklch(85% 0.022 262)",
+          "oklch(95% 0.008 262)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f0ebe0",
+        "tonalRamp": [
+          "oklch(17% 0.012 86)",
+          "oklch(28% 0.016 86)",
+          "oklch(40% 0.018 86)",
+          "oklch(53% 0.019 86)",
+          "oklch(66% 0.018 86)",
+          "oklch(79% 0.017 86)",
+          "oklch(90% 0.015 86)",
+          "oklch(96% 0.010 86)"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Night Line",
+        "canonical": "#253659",
+        "tonalRamp": [
+          "oklch(16% 0.038 261)",
+          "oklch(27% 0.056 261)",
+          "oklch(37% 0.068 261)",
+          "oklch(49% 0.070 261)",
+          "oklch(61% 0.060 261)",
+          "oklch(74% 0.046 261)",
+          "oklch(86% 0.028 261)",
+          "oklch(95% 0.010 261)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Comparison Stage h1 title (20px) anchoring the upper workbench."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Category section h2 headings and Export panel title (17px); rail brand wordmark sits at 15.5px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Comparison pane font names and specimen swatch card names (15px)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bilingual font descriptions (12.5px, capped at 65ch), subtitles (12.5px–13px), and rail navigation items."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rail section headers (11px), preset tabs, buttons, and compact status badges."
+      },
+      "telemetry": {
+        "displayName": "Telemetry",
+        "purpose": "Fixed-width tabular counts, em ratios, fidelity labels (10.5px), plumb flags (10.5px), drift pills (11.5px), and Homebrew commands."
+      },
+      "specimen": {
+        "displayName": "Specimen Canvas",
+        "purpose": "Live rendered monospace samples with adjustable size (11px–20px), leading (1.20–1.85), and ligature toggle."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card-ambient",
+        "value": "0 2px 10px rgba(20, 29, 52, 0.05)",
+        "purpose": "Resting ambient shadow on the Comparison Stage and hover lift on specimen cards in Day mode."
+      },
+      {
+        "name": "card-ambient-night",
+        "value": "0 6px 20px rgba(3, 7, 18, 0.35)",
+        "purpose": "Resting ambient shadow on the Comparison Stage and hover lift on specimen cards in Night mode."
+      },
+      {
+        "name": "segmented-pill",
+        "value": "0 1px 2px rgba(21, 30, 52, 0.08)",
+        "purpose": "Subtle lift under the active button inside the 1-col / 2-col layout switch."
+      },
+      {
+        "name": "focus-halo",
+        "value": "0 0 0 3px rgba(28, 45, 90, 0.22)",
+        "purpose": "Keyboard focus ring on custom/export textareas and export-scroll flash in Day mode."
+      },
+      {
+        "name": "focus-halo-night",
+        "value": "0 0 0 3px rgba(230, 223, 200, 0.28)",
+        "purpose": "Unified warm-ecru keyboard focus ring on custom/export textareas and export flash in Night mode."
+      },
+      {
+        "name": "drawer-scrim",
+        "value": "12px 0 36px rgba(0, 0, 0, 0.35)",
+        "purpose": "Edge shadow separating the fixed slide-out indigo rail drawer at <= 1020px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-loom",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out curve for sliding toggle thumbs, chip knobs, warp plumb-thread glide, fidelity bar fills, and mobile drawer slide."
+      },
+      {
+        "name": "duration-micro",
+        "value": "150ms",
+        "purpose": "Quick color, border, and hover transitions on buttons, tabs, checkboxes, and specimen cards (140ms–160ms)."
+      },
+      {
+        "name": "duration-toggle",
+        "value": "200ms–220ms",
+        "purpose": "Sliding binary switches, chip-switch knobs, and DOM-measured plumb-thread position and fade transitions."
+      },
+      {
+        "name": "duration-drawer",
+        "value": "240ms",
+        "purpose": "Mobile indigo drawer slide-in/out and labeled fidelity meter width fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Collapses all transition/animation durations and resets scroll-behavior under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "card-stack",
+        "value": "1180px"
+      },
+      {
+        "name": "mobile-rail",
+        "value": "1020px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary workspace action such as copying the formatted shortlist summary.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Copy list</button>",
+      "css": ".ds-btn-primary { font-family: var(--ui-sans, 'IBM Plex Sans', sans-serif); font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 7px; border: 1px solid var(--accent, #1c2d5a); background: var(--accent, #1c2d5a); color: var(--paper, #fbf9f3); cursor: pointer; transition: background 150ms ease, border-color 150ms ease, opacity 150ms ease; } .ds-btn-primary:hover { background: var(--accent-hover, #273e7a); border-color: var(--accent-hover, #273e7a); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1c2d5a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary workspace action for copying Homebrew one-liners or clearing the shortlist.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Copy brew one-liner</button>",
+      "css": ".ds-btn-secondary { font-family: var(--ui-sans, 'IBM Plex Sans', sans-serif); font-size: 12.5px; font-weight: 600; padding: 7px 13px; border-radius: 7px; border: 1px solid var(--line, #d3cab7); background: var(--paper-alt, #f0eadc); color: var(--ink, #141d34); cursor: pointer; transition: background 150ms ease, border-color 150ms ease; } .ds-btn-secondary:hover { border-color: var(--line-strong, #9aa7c2); background: var(--bar-tint, #e8e1d1); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #1c2d5a); outline-offset: 2px; }"
+    },
+    {
+      "name": "Sliding-Chip Binary Toggle",
+      "kind": "chip",
+      "refersTo": "slide-toggle",
+      "description": "Two-state Day/Night and ZH/EN sliding capsule switch embedded in the Aizome indigo rail with transparent buttons over a gliding ecru thumb.",
+      "html": "<div class=\"ds-rail-stage\"><div class=\"ds-slide-seg\" role=\"group\" aria-label=\"Theme\"><span class=\"ds-slide-thumb\" aria-hidden=\"true\"></span><button class=\"ds-slide-btn ds-is-active\" type=\"button\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"2.8\"/><path d=\"M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1\"/></svg><span>Day</span></button><button class=\"ds-slide-btn\" type=\"button\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 9.7A5.2 5.2 0 0 1 6.3 3a5.3 5.3 0 1 0 6.7 6.7Z\"/></svg><span>Night</span></button></div></div>",
+      "css": ".ds-rail-stage { background: var(--rail-bg, #1c2d5a); padding: 12px; border-radius: 10px; display: inline-block; } .ds-slide-seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 146px; background: var(--rail-well, #132044); border: 1px solid var(--rail-border, rgba(244,239,228,0.14)); border-radius: 999px; padding: 3px; } .ds-slide-thumb { position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px); border-radius: 999px; background: var(--rail-active-bg, #f4efe4); transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1); pointer-events: none; } .ds-slide-btn { position: relative; z-index: 1; border: 0; background: transparent; padding: 5px 6px; border-radius: 999px; font-family: var(--ui-sans, 'IBM Plex Sans', sans-serif); font-size: 11.5px; font-weight: 600; color: var(--rail-muted, #c2d1ee); display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: color 180ms ease; } .ds-slide-btn:hover { color: var(--rail-ink, #f7f3e9); } .ds-slide-btn.ds-is-active { color: var(--rail-active-ink, #152348); } .ds-slide-btn:focus-visible { outline: 2px solid var(--rail-mint, #63dfb0); outline-offset: 2px; }"
+    },
+    {
+      "name": "Indigo Rail Category Nav Item",
+      "kind": "nav",
+      "refersTo": "rail-nav-item",
+      "description": "Category navigation stack inside the Aizome rail with ecru active fill and right-aligned tabular monospace font counts.",
+      "html": "<nav class=\"ds-rail-nav\" aria-label=\"Font categories\"><button class=\"ds-cat-btn ds-is-active\" type=\"button\"><span>Independent 0.500em</span><span class=\"ds-cat-num\">12</span></button><button class=\"ds-cat-btn\" type=\"button\"><span>Iosevka Family</span><span class=\"ds-cat-num\">23</span></button></nav>",
+      "css": ".ds-rail-nav { background: var(--rail-bg, #1c2d5a); padding: 12px; border-radius: 10px; width: 244px; display: flex; flex-direction: column; gap: 3px; } .ds-cat-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 8px 10px; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--rail-ink, #f7f3e9); font-family: var(--ui-sans, 'IBM Plex Sans', sans-serif); font-size: 13px; font-weight: 500; text-align: left; cursor: pointer; transition: background 150ms ease, color 150ms ease; } .ds-cat-btn:hover { background: rgba(255, 255, 255, 0.08); } .ds-cat-btn.ds-is-active { background: var(--rail-active-bg, #f4efe4); color: var(--rail-active-ink, #152348); font-weight: 700; } .ds-cat-btn:focus-visible { outline: 2px solid var(--rail-mint, #63dfb0); outline-offset: 2px; } .ds-cat-num { font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; min-width: 24px; text-align: right; opacity: 0.82; }"
+    },
+    {
+      "name": "Rail Search Input",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "Recessed indigo search field with inline magnifier icon, keyboard slash hint, and Rail Mint focus border.",
+      "html": "<div class=\"ds-search-wrap\"><div class=\"ds-search-field\"><svg class=\"ds-search-ico\" width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.6\"/><path d=\"M10.6 10.6 14 14\"/></svg><input class=\"ds-search-input\" type=\"search\" placeholder=\"Search font or style (SS14, Pragmata…)\" /><kbd class=\"ds-search-kbd\" aria-hidden=\"true\">/</kbd></div></div>",
+      "css": ".ds-search-wrap { background: var(--rail-bg, #1c2d5a); padding: 12px; border-radius: 10px; width: 268px; } .ds-search-field { position: relative; display: flex; align-items: center; } .ds-search-ico { position: absolute; left: 10px; color: var(--rail-muted, #c2d1ee); pointer-events: none; } .ds-search-input { width: 100%; background: var(--rail-well, #132044); border: 1px solid var(--rail-border, rgba(244,239,228,0.14)); border-radius: 7px; padding: 8px 28px 8px 31px; font-family: var(--ui-sans, 'IBM Plex Sans', sans-serif); font-size: 12.5px; color: var(--rail-ink, #f7f3e9); transition: border-color 150ms ease, background 150ms ease; } .ds-search-input::placeholder { color: var(--rail-muted, #c2d1ee); opacity: 0.85; } .ds-search-input:focus { outline: none; border-color: var(--rail-mint, #63dfb0); background: var(--rail-brew-bg, #0c1530); } .ds-search-kbd { position: absolute; right: 8px; font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 10.5px; color: var(--rail-muted, #c2d1ee); border: 1px solid var(--rail-border, rgba(244,239,228,0.14)); border-radius: 4px; padding: 0 5px; line-height: 1.5; pointer-events: none; }"
+    },
+    {
+      "name": "Alignment Drift Telemetry Pills",
+      "kind": "chip",
+      "refersTo": "drift-pill-locked",
+      "description": "Paired fixed-width tabular measurement capsules distinguishing verified 2:1 lock from border drift (hidden on stage when the plumb-thread flag is visible).",
+      "html": "<div class=\"ds-pill-row\"><span class=\"ds-drift-pill ds-ok\"><span class=\"ds-dot\"></span>Δ 0.00px</span><span class=\"ds-drift-pill ds-warn\"><span class=\"ds-dot\"></span>Δ +14.2px</span></div>",
+      "css": ".ds-pill-row { display: inline-flex; gap: 8px; align-items: center; } .ds-drift-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 2px 8px; border-radius: 999px; font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid var(--line, #d3cab7); } .ds-drift-pill.ds-ok { background: var(--ok-soft, #e1f3eb); border-color: var(--ok-border, #92d2b9); color: var(--ok, #0e6b4b); } .ds-drift-pill.ds-warn { background: var(--warn-soft, #fceee3); border-color: var(--warn-border, #e8b792); color: var(--warn, #b34a0a); } .ds-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }"
+    },
+    {
+      "name": "Specimen Card",
+      "kind": "card",
+      "refersTo": "specimen-card",
+      "description": "Default 2-column swatch card with labeled 2:1 lock meter and unnested specimen canvas separated by a 1px dashed loom hairline.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-meta\"><div class=\"ds-card-head\"><input class=\"ds-cb\" type=\"checkbox\" checked aria-label=\"Agave\" /><span class=\"ds-card-name\">Agave</span><span class=\"ds-code-tag\">agave</span></div><p class=\"ds-card-desc\">Clean geometric 0.500em cuts with generous aperture and zero right-edge box drift.</p><div class=\"ds-facts\"><span class=\"ds-fact ds-local\">Installed</span><span class=\"ds-fact\">0.500em</span><span class=\"ds-fact ds-local\"><span class=\"ds-dot\"></span>Δ 0.00px</span></div><div class=\"ds-fidelity-row\"><span class=\"ds-fidelity-label\">2:1 lock</span><div class=\"ds-fidelity-track\"><div class=\"ds-fidelity-fill\"></div></div></div><div class=\"ds-acts\"><button class=\"ds-text-act\" type=\"button\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2.5v11M3 5.5h3v5H3zM10 5.5h3v5h-3z\"/></svg><span>Compare</span></button><button class=\"ds-text-act\" type=\"button\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5.5\" y=\"5.5\" width=\"7.5\" height=\"8\" rx=\"1.4\"/><path d=\"M10.5 5.5V3.8A1.3 1.3 0 0 0 9.2 2.5H4.3A1.3 1.3 0 0 0 3 3.8v6.9A1.3 1.3 0 0 0 4.3 12h1.2\"/></svg><span>Copy brew</span></button></div></div><div class=\"ds-canvas\">┌──────────────┬────────┐\n│ api-gateway  │ 18.4ms │\n│ 中英a1混排   │  9.2ms │\n└──────────────┴────────┘</div></article>",
+      "css": ".ds-card { background: var(--paper, #fbf9f3); border: 1px solid var(--line, #d3cab7); border-radius: 10px; padding: 15px 18px; display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 420px; font-family: var(--ui-sans, 'IBM Plex Sans', sans-serif); color: var(--ink, #141d34); transition: border-color 160ms ease, box-shadow 160ms ease; } .ds-card:hover { border-color: var(--line-strong, #9aa7c2); box-shadow: var(--shadow-card, 0 2px 10px rgba(20, 29, 52, 0.05)); } .ds-card-meta { display: flex; flex-direction: column; gap: 8px; } .ds-card-head { display: flex; align-items: center; gap: 9px; } .ds-cb { appearance: none; width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid var(--accent, #1c2d5a); background: var(--accent, #1c2d5a); display: inline-grid; place-content: center; cursor: pointer; } .ds-cb::after { content: ''; width: 9px; height: 5px; border-left: 2px solid var(--paper, #fbf9f3); border-bottom: 2px solid var(--paper, #fbf9f3); transform: rotate(-45deg) translate(1px, -1px); } .ds-card-name { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; } .ds-code-tag { font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 4px; background: var(--bar-tint, #e8e1d1); color: var(--ink-secondary, #3e4b68); } .ds-card-desc { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-secondary, #3e4b68); } .ds-facts { display: flex; flex-wrap: wrap; gap: 6px; } .ds-fact { display: inline-flex; align-items: center; gap: 5px; padding: 2px 7px; border-radius: 5px; border: 1px solid var(--line-soft, #e2dac9); background: var(--bar-tint, #e8e1d1); color: var(--ink-secondary, #3e4b68); font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 11px; font-weight: 500; } .ds-fact.ds-local { background: var(--ok-soft, #e1f3eb); border-color: var(--ok-border, #92d2b9); color: var(--ok, #0e6b4b); font-weight: 600; } .ds-fidelity-row { display: flex; align-items: center; gap: 8px; } .ds-fidelity-label { font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 10.5px; font-weight: 600; color: var(--ink-tertiary, #566380); white-space: nowrap; } .ds-fidelity-track { flex: 1; max-width: 150px; height: 5px; border-radius: 999px; background: var(--bar-tint, #e8e1d1); overflow: hidden; } .ds-fidelity-fill { width: 100%; height: 100%; border-radius: 999px; background: var(--ok, #0e6b4b); } .ds-acts { display: flex; gap: 12px; } .ds-text-act { display: inline-flex; align-items: center; gap: 5px; border: 0; background: transparent; padding: 2px 0; font-size: 12px; font-weight: 600; color: var(--ink-secondary, #3e4b68); cursor: pointer; transition: color 140ms ease; } .ds-text-act:hover { color: var(--accent, #1c2d5a); } .ds-text-act:focus-visible { outline: 2px solid var(--accent, #1c2d5a); outline-offset: 2px; } .ds-canvas { padding: 12px 2px 2px; border-top: 1px dashed var(--line, #d3cab7); font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 13px; line-height: 1.55; white-space: pre; overflow-x: auto; }"
+    },
+    {
+      "name": "Warp-Weft Plumb-Thread Readout",
+      "kind": "custom",
+      "refersTo": "drift-pill-drifting",
+      "description": "Signature DOM-measured vertical plumb thread: committed Aizome Indigo (#1c2d5a Day / #e6dfc8 Night) on locked 2:1 pass, Persimmon Ochre + drift band strictly on misalignment.",
+      "html": "<div class=\"ds-plumb-pair\"><div class=\"ds-plumb-stage\"><div class=\"ds-plumb-sample\">┌────────────┬────────┐\n│ api-gw     │ 18.4ms │\n│ 中英混排   │  9.2ms │\n└────────────┴────────┘</div><div class=\"ds-plumb-overlay\" aria-hidden=\"true\"><div class=\"ds-plumb-thread ds-locked\"></div><span class=\"ds-plumb-tag ds-locked\">Δ 0.00px</span></div></div><div class=\"ds-plumb-stage\"><div class=\"ds-plumb-sample\">┌────────────┬────────┐\n│ api-gw     │ 18.4ms │\n│ 中英混排   │  9.2ms │\n└────────────┴────────┘</div><div class=\"ds-plumb-overlay\" aria-hidden=\"true\"><div class=\"ds-plumb-band\"></div><div class=\"ds-plumb-thread ds-warn\"></div><span class=\"ds-plumb-tag ds-warn\">Δ +14.2px</span></div></div></div>",
+      "css": ".ds-plumb-pair { display: flex; flex-wrap: wrap; gap: 12px; } .ds-plumb-stage { position: relative; display: inline-block; background: var(--paper, #fbf9f3); border: 1px solid var(--line, #d3cab7); border-radius: 10px; padding: 22px 26px 14px 16px; color: var(--ink, #141d34); } .ds-plumb-sample { font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 13px; line-height: 1.55; white-space: pre; } .ds-plumb-overlay { position: absolute; inset: 0; pointer-events: none; } .ds-plumb-band { position: absolute; top: 20px; bottom: 12px; right: 18px; width: 16px; background: var(--plumb-drift, rgba(179, 74, 10, 0.16)); border-right: 1.5px dashed var(--warn, #b34a0a); } .ds-plumb-thread { position: absolute; top: 18px; bottom: 10px; width: 1.5px; opacity: 0.82; } .ds-plumb-thread.ds-locked { right: 26px; background: var(--plumb, #1c2d5a); } .ds-plumb-thread.ds-warn { right: 34px; background: var(--warn, #b34a0a); } .ds-plumb-tag { position: absolute; top: 4px; transform: translateX(50%); font-family: var(--ui-mono, 'IBM Plex Mono', monospace); font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; padding: 1px 7px; border-radius: 4px; white-space: nowrap; } .ds-plumb-tag.ds-locked { right: 26px; background: var(--plumb, #1c2d5a); color: var(--plumb-tag-fg, #fbf9f3); } .ds-plumb-tag.ds-warn { right: 26px; background: var(--warn, #b34a0a); color: #fbf9f3; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Indigo Loom Swatchboard",
+    "overview": "Mono Font Preview arranges 44 monospace typefaces like unbleached linen swatch sheets laid across an East Asian indigo dyer's inspection bench. A persistent `276px` deep Aizome indigo control rail anchors navigation, filters, Day/Night lighting, bilingual toggles, and the live Homebrew shortlist on the left, while the right workspace opens into a calm, warm unbleached ecru-linen field where every candidate typeface is inspected live against `Sarasa Term SC`.\n\nEvery visual choice favors direct mechanical proof over assertion. Rather than marketing banners or nested card chrome, the workspace opens straight into an operate-mode laboratory: live DOM `Range` geometry drops a vertical warp plumb-thread (`#1c2d5a` Aizome Indigo in Day, `#e6dfc8` Warm Ecru in Night) straight down each box-drawing table's rightmost border (`│`), exposing whether a `0.500em` cut locks flush (`Δ 0.00px`) or a `0.55–0.60em` classic typeface drifts into a persimmon-ochre error band. UI chrome stays crisp and neutral in `IBM Plex Sans` and `IBM Plex Mono` so the 44 rendered specimens carry the surface's typographic voice.",
+    "keyCharacteristics": [
+      "Committed vat-and-cloth split: a deep Aizome indigo control rail paired with warm unbleached ecru-linen sheets (`#f4efe4` / `#fbf9f3`) in Day mode and deep indigo-vat surfaces unified by a warm ecru accent (`#e6dfc8`) in Night mode.",
+      "Flat unnested specimen sheets: each swatch renders directly on its ivory cloth card separated only by a `1px dashed` loom hairline—never a card inside a card.",
+      "Live mechanical verification: DOM-measured warp plumb-threads with deduplicated stage telemetry and labeled `2:1 lock` / `Edge drift` proportional fidelity bars turn alignment math into an immediate visual check.",
+      "Strictly bilingual (`zh-CN` / `en`) and two-light (`Day` / `Night`) parity across every control, metric badge, and exported Homebrew command."
+    ],
+    "rules": [
+      {
+        "name": "The Vat-and-Cloth Split Rule",
+        "body": "Keep global workspace controls immersed in deep Aizome indigo (`#1c2d5a` Day / `#101933` Night) and keep specimen inspection sheets on warm unbleached ecru-linen (`#f4efe4` / `#fbf9f3` Day, `#0c1324` / `#131d33` Night) so controls never bleed into glyph comparison.",
+        "section": "colors"
+      },
+      {
+        "name": "The Unified Night Ecru Rule",
+        "body": "Use warm ecru (`#e6dfc8`) as the single active and plumb-thread accent across Night mode—matching the rail's active pills—rather than introducing an unrelated bright-blue UI accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Honest Drift Signal Rule",
+        "body": "Reserve Dyer's Emerald (`#0e6b4b` / `#34d399`) for verified `≤ 0.25px` 2:1 lock or local installation, and Persimmon Ochre (`#b34a0a` / `#f59e0b`) strictly for measured right-border drift or non-`0.500em` reference cuts—never decorative highlights.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Light Contract Rule",
+        "body": "Support strictly Day (`light`) and Night (`dark`) lighting; never add extra theme presets.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Lock Rule",
+        "body": "Enable `font-variant-numeric: tabular-nums` at `body` and set every count, `em` ratio, fidelity label, and `Δ px` readout in `IBM Plex Mono` so live measurements never jitter horizontally when toggling fonts or CJK fallbacks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Zero-Kicker Rule",
+        "body": "Lead sections with a plain `17px` bold heading, inline monospace count, and muted description—never uppercase eyebrow kickers above headlines.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-Cloth Rule",
+        "body": "Keep specimen cards flat at rest with full-perimeter `1px` borders and unnested specimen canvases separated by a `1px dashed` loom hairline—never resting drop shadows on catalog cards, never one-sided vertical accent bars, and never nested sub-cards inside a swatch.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do enforce The Vat-and-Cloth Split Rule: keep global controls on Aizome Indigo (`#1c2d5a` / `#101933`) and specimen sheets on warm unbleached ecru-linen (`#f4efe4` / `#fbf9f3` Day, `#0c1324` / `#131d33` Night).",
+      "Do unify Night active accents and locked plumb-threads around Warm Ecru (`#e6dfc8`) rather than introducing a separate bright-blue UI accent.",
+      "Do render specimen canvases directly on the card sheet separated by a `1px dashed` loom hairline—never as a nested sub-card.",
+      "Do keep sliding binary toggle buttons transparent so the sliding `.slide-thumb` glides cleanly beneath active text.",
+      "Do set every count, `em` ratio, fidelity label (`2:1 lock` / `2:1 锁齐`), and `Δ px` readout in `IBM Plex Mono` with `tabular-nums`, and collapse all transitions to `0.01ms` under `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't add uppercase eyebrow kickers above section headings or insert a marketing hero banner ahead of the Comparison Stage.",
+      "Don't apply one-sided colored accent bars, nested canvas cards, or resting drop shadows to specimen cards in the swatchboard grid.",
+      "Don't paint an opaque background on active sliding-toggle buttons or duplicate the stage `Δ` drift pill while the plumb-thread flag is visible.",
+      "Don't add theme modes beyond Day and Night, or replace real browser-rendered specimens and DOM `Range` measurements with static images.",
+      "Don't substitute emoji or external icon-font packages for inline stroke SVGs (`1.6–2px`, `currentColor`)."
+    ]
+  }
+}

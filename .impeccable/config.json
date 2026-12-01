@@ -1,0 +1,279 @@
+{
+  "buildPath": "code",
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-01T14:34:02.003Z",
+        "reason": "PRODUCT.md catalog: Geist Mono is one of the 8 reference monospace fonts previewed in the Classic category, not the UI font"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T14:42:28.214Z",
+        "reason": "user confirmed: Direction 01 Indigo Loom Swatchboard warm unbleached ecru-linen #f4efe4 ground"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T14:42:28.231Z",
+        "reason": "false positive: .slide-seg button.active renders on sibling .slide-thumb #f4efe4 with 13.4:1 live contrast"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "agave web",
+        "createdAt": "2026-12-01T14:42:28.249Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "cascadia mono",
+        "createdAt": "2026-12-01T14:42:28.265Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "fairfax web",
+        "createdAt": "2026-12-01T14:42:28.280Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "fira code",
+        "createdAt": "2026-12-01T14:42:28.295Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-01T14:42:28.311Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inconsolata nf web",
+        "createdAt": "2026-12-01T14:42:28.328Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "inconsolatago web",
+        "createdAt": "2026-12-01T14:42:28.345Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka base web",
+        "createdAt": "2026-12-01T14:42:28.361Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka charon mono",
+        "createdAt": "2026-12-01T14:42:28.377Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka curly slab web",
+        "createdAt": "2026-12-01T14:42:28.394Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka curly web",
+        "createdAt": "2026-12-01T14:42:28.411Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss01 web",
+        "createdAt": "2026-12-01T14:42:28.427Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss02 web",
+        "createdAt": "2026-12-01T14:42:28.443Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss03 web",
+        "createdAt": "2026-12-01T14:42:28.460Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss04 web",
+        "createdAt": "2026-12-01T14:42:28.476Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss05 web",
+        "createdAt": "2026-12-01T14:42:28.492Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss06 web",
+        "createdAt": "2026-12-01T14:42:28.509Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss07 web",
+        "createdAt": "2026-12-01T14:42:28.526Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss08 web",
+        "createdAt": "2026-12-01T14:42:28.543Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss09 web",
+        "createdAt": "2026-12-01T14:42:28.559Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss10 web",
+        "createdAt": "2026-12-01T14:42:28.574Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss11 web",
+        "createdAt": "2026-12-01T14:42:28.590Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss12 web",
+        "createdAt": "2026-12-01T14:42:28.606Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss13 web",
+        "createdAt": "2026-12-01T14:42:28.623Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss14 web",
+        "createdAt": "2026-12-01T14:42:28.639Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss15 web",
+        "createdAt": "2026-12-01T14:42:28.656Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss16 web",
+        "createdAt": "2026-12-01T14:42:28.672Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss17 web",
+        "createdAt": "2026-12-01T14:42:28.689Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka ss18 web",
+        "createdAt": "2026-12-01T14:42:28.705Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "iosevka slab web",
+        "createdAt": "2026-12-01T14:42:28.722Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "createdAt": "2026-12-01T14:42:28.738Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "lekton nf web",
+        "createdAt": "2026-12-01T14:42:28.754Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "m plus 1 code",
+        "createdAt": "2026-12-01T14:42:28.770Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "mpluscode50 nf web",
+        "createdAt": "2026-12-01T14:42:28.786Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "monofur web",
+        "createdAt": "2026-12-01T14:42:28.803Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "noto sans sc",
+        "createdAt": "2026-12-01T14:42:28.819Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "roboto mono",
+        "createdAt": "2026-12-01T14:42:28.835Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "source code pro",
+        "createdAt": "2026-12-01T14:42:28.852Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "terminess nf web",
+        "createdAt": "2026-12-01T14:42:28.868Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "ubuntumono nf web",
+        "createdAt": "2026-12-01T14:42:28.884Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "victor mono",
+        "createdAt": "2026-12-01T14:42:28.900Z",
+        "reason": "PRODUCT.md catalog: preview specimen font rendered inside font showcase, not UI chrome"
+      }
+    ]
+  }
+}

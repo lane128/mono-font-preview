@@ -2,128 +2,311 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mono Font Preview · 等宽编程字体与 2:1 对齐在线对比</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Mono Font Preview · 等宽字体与 2:1 对齐实测台</title>
+<meta name="description" content="44 款精选等宽编程字体在线实测：严格 0.500em 与 Sarasa Term SC 同屏 2:1 中英框线对齐校验、本机安装检测与 Homebrew 一键命令生成。" />
+<meta name="theme-color" content="#1c2d5a" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mono Font Preview · 等宽字体与 2:1 对齐实测台" />
+<meta property="og:description" content="44 款等宽字体与 Iosevka SS01–SS18 实时 2:1 中英混排对齐实测工具。" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2d5a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23f4efe4'%3E2:1%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="./styles.css" />
 </head>
-<body data-theme="mocha">
-  <header class="topbar">
-    <div class="topbar-row">
-      <div class="brand">
-        <span class="dot"></span>
-        <span>Mono Font Preview</span>
-        <span class="brand-sub">等宽字体 &amp; 中英 2:1 实时对齐实验室</span>
-      </div>
-      <div class="tabs" id="catTabs" role="tablist">
-        <button class="active" data-cat="indep" role="tab">2:1 独立英文字体 <span class="tab-n" data-count="indep"></span></button>
-        <button data-cat="iosevka" role="tab">Iosevka 全变体 <span class="tab-n" data-count="iosevka"></span></button>
-        <button data-cat="classic" role="tab">经典编程对照 <span class="tab-n" data-count="classic"></span></button>
-        <button data-cat="all" role="tab">全部 <span class="tab-n" data-count="all"></span></button>
-      </div>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="搜索字体 / 风格（如 Pragmata / 衬线 / SS14）…" aria-label="搜索字体" />
-      </div>
+<body data-theme="light">
+  <a class="skip-link" href="#mainWorkspace" data-i18n="skipToMain">跳至主内容</a>
+  <div class="mobile-bar" aria-label="Mobile navigation">
+    <div class="mobile-brand">
+      <button class="icon-btn rail-trigger" id="mobileMenuBtn" type="button" aria-label="Toggle controls" aria-expanded="false" aria-controls="appRail">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14" />
+        </svg>
+      </button>
+      <span class="brand-title">Mono Font Preview</span>
+      <span class="brand-ratio">2:1</span>
     </div>
+    <div class="mobile-actions">
+      <button class="mobile-pill" id="mobileLangBtn" type="button"></button>
+      <button class="mobile-pill" id="mobileThemeBtn" type="button" aria-label="Toggle theme"></button>
+    </div>
+  </div>
+  <div class="rail-backdrop" id="railBackdrop" aria-hidden="true"></div>
 
-    <div class="topbar-row controls-row">
-      <div class="toolbar-group">
-        <div class="seg" id="presetSeg">
-          <button class="active" data-preset="cjk">中英混排</button>
-          <button data-preset="diff">SS 差异字形</button>
-          <button data-preset="orca">终端代码</button>
-          <button data-preset="glyphs">易混字符</button>
-          <button data-preset="custom">自定义</button>
+  <div class="app-shell">
+    <aside class="rail" id="appRail" aria-label="Workspace controls">
+      <div class="rail-scroll">
+        <div class="rail-header">
+          <div class="brand">
+            <span class="brand-title">Mono Font Preview</span>
+            <span class="brand-ratio">44 · 2:1</span>
+          </div>
+          <div class="rail-header-acts">
+            <a class="rail-icon-link" href="https://github.com/lane128/mono-font-preview" target="_blank" rel="noreferrer" aria-label="GitHub repository" title="GitHub">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8a8.01 8.01 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+            </a>
+            <button class="rail-icon-link rail-close" id="railCloseBtn" type="button" aria-label="Close menu">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 4l8 8M12 4l-8 8" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <button class="toggle-btn active" id="ligBtn">连字: 开</button>
-        <button class="toggle-btn" id="onlySelectedBtn">仅看已选 (<span id="topSelectedCount">0</span>)</button>
+
+        <div class="rail-switches">
+          <div class="slide-seg" id="themeSeg" data-pos="0" role="group" aria-label="Theme">
+            <span class="slide-thumb" aria-hidden="true"></span>
+            <button type="button" data-theme-val="light" class="active">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <circle cx="8" cy="8" r="2.8" />
+                <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
+              </svg>
+              <span data-i18n="themeLight"></span>
+            </button>
+            <button type="button" data-theme-val="dark">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 9.7A5.2 5.2 0 0 1 6.3 3a5.3 5.3 0 1 0 6.7 6.7Z" />
+              </svg>
+              <span data-i18n="themeDark"></span>
+            </button>
+          </div>
+
+          <div class="slide-seg" id="langSeg" data-pos="0" role="group" aria-label="Language">
+            <span class="slide-thumb" aria-hidden="true"></span>
+            <button type="button" data-lang="zh" class="active">中文</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+
+        <div class="search-field">
+          <svg class="search-ico" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.6" />
+            <path d="M10.6 10.6 14 14" />
+          </svg>
+          <input class="search-input" id="searchInput" type="search" autocomplete="off" aria-label="Search fonts" />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+
+        <nav class="cat-nav" id="catTabs" role="tablist" aria-label="Font categories">
+          <div class="rail-group-label" data-i18n="railCatLabel"></div>
+          <button class="cat-btn active" data-cat="indep" role="tab" aria-selected="true" type="button">
+            <span data-i18n="catIndep"></span>
+            <span class="cat-num" data-count="indep"></span>
+          </button>
+          <button class="cat-btn" data-cat="iosevka" role="tab" aria-selected="false" type="button">
+            <span data-i18n="catIosevka"></span>
+            <span class="cat-num" data-count="iosevka"></span>
+          </button>
+          <button class="cat-btn" data-cat="classic" role="tab" aria-selected="false" type="button">
+            <span data-i18n="catClassic"></span>
+            <span class="cat-num" data-count="classic"></span>
+          </button>
+          <button class="cat-btn" data-cat="all" role="tab" aria-selected="false" type="button">
+            <span data-i18n="catAll"></span>
+            <span class="cat-num" data-count="all"></span>
+          </button>
+        </nav>
+
+        <div class="rail-section">
+          <div class="rail-group-label" data-i18n="railTypeLabel"></div>
+
+          <div class="slider-ctrl">
+            <div class="slider-top">
+              <label for="sizeRange" data-i18n="sizeLabel"></label>
+              <output id="sizeVal" for="sizeRange">14px</output>
+            </div>
+            <input id="sizeRange" type="range" min="11" max="20" step="0.5" value="14" />
+          </div>
+
+          <div class="slider-ctrl">
+            <div class="slider-top">
+              <label for="lhRange" data-i18n="lhLabel"></label>
+              <output id="lhVal" for="lhRange">1.55</output>
+            </div>
+            <input id="lhRange" type="range" min="1.2" max="1.85" step="0.05" value="1.55" />
+          </div>
+
+          <div class="select-ctrl">
+            <label for="cjkSelect" data-i18n="cjkLabel"></label>
+            <div class="select-wrap">
+              <select id="cjkSelect">
+                <option value="'Hiragino Sans GB', 'Noto Sans SC'" data-i18n="cjkOptHiragino" selected></option>
+                <option value="'Sarasa Term SC', 'Noto Sans SC'" data-i18n="cjkOptSarasa"></option>
+                <option value="'Noto Sans SC'" data-i18n="cjkOptNoto"></option>
+                <option value="'PingFang SC', 'Noto Sans SC'" data-i18n="cjkOptPingFang"></option>
+                <option value="'Microsoft YaHei', 'Noto Sans SC'" data-i18n="cjkOptYaHei"></option>
+              </select>
+              <svg class="select-chev" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.5 6.5 8 10l3.5-3.5" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <span data-i18n="ligLabel"></span>
+            <button class="chip-switch on" id="ligBtn" type="button" role="switch" aria-checked="true">
+              <span class="chip-track"><span class="chip-knob"></span></span>
+              <span class="chip-state" id="ligState"></span>
+            </button>
+          </div>
+
+          <div class="toggle-row">
+            <span id="onlySelLabel"></span>
+            <button class="chip-switch" id="onlySelBtn" type="button" role="switch" aria-checked="false">
+              <span class="chip-track"><span class="chip-knob"></span></span>
+              <span class="chip-state" id="onlySelState"></span>
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div class="toolbar-group">
-        <label class="control">中文回退
-          <select id="cjkSelect">
-            <option value="'Hiragino Sans GB', 'Noto Sans SC'" selected>冬青黑体 GB（macOS 0.05px）</option>
-            <option value="'Sarasa Term SC', 'Noto Sans SC'">Sarasa Term SC（全平台 0.05px）</option>
-            <option value="'Noto Sans SC'">Noto Sans SC（在线思源黑体）</option>
-            <option value="'PingFang SC', 'Noto Sans SC'">PingFang SC（苹方 ~1.005em）</option>
-            <option value="'Microsoft YaHei', 'Noto Sans SC'">微软雅黑（Windows）</option>
-          </select>
-        </label>
-        <label class="control">字号
-          <input id="sizeRange" type="range" min="11" max="20" step="0.5" value="14" />
-          <span class="val" id="sizeVal">14px</span>
-        </label>
-        <label class="control">行高
-          <input id="lhRange" type="range" min="1.2" max="1.8" step="0.05" value="1.5" />
-          <span class="val" id="lhVal">1.50</span>
-        </label>
-        <div class="seg" id="themeSeg">
-          <button class="active" data-theme="mocha">Mocha</button>
-          <button data-theme="github">GitHub</button>
-          <button data-theme="light">浅色</button>
+      <div class="rail-shortlist" id="railShortlist">
+        <div class="shortlist-head">
+          <span class="shortlist-title" data-i18n="shortlistTitle"></span>
+          <span class="shortlist-badge" id="shortlistCount">0</span>
         </div>
-        <div class="seg" id="colSeg">
-          <button class="active" data-cols="2">双栏</button>
-          <button data-cols="1">单栏</button>
+        <div class="shortlist-chips" id="railChips"></div>
+        <pre class="shortlist-brew" id="railBrew"></pre>
+        <div class="shortlist-acts">
+          <button class="rail-primary-btn" id="railCopyBrewBtn" type="button" disabled></button>
+          <button class="rail-ghost-btn" id="railViewBtn" type="button"></button>
         </div>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <main class="container">
-    <div class="tip-bar" id="tipBar">
-      <strong>说明：</strong>标准中文字宽为 <code>1.000em</code>，只有 <code>ASCII = 0.500em</code> 且 <code>制表符 ─│┌ = 0.500em</code> 的英文字体才能像 Sarasa Term SC 一样做到 <strong>2:1 零漂移对齐</strong>。
-      每张卡片会实时测量当前浏览器内的竖线像素误差并自动检测本机安装状态；勾选喜欢的字体后可在底部一键导出清单。
-    </div>
+    <main class="workspace" id="mainWorkspace" tabindex="-1">
+      <div class="workspace-top">
+        <div class="preset-bar" id="presetSeg" role="group" aria-label="Text presets">
+          <button class="active" data-preset="cjk" data-i18n="presetCjk" type="button"></button>
+          <button data-preset="diff" data-i18n="presetDiff" type="button"></button>
+          <button data-preset="code" data-i18n="presetCode" type="button"></button>
+          <button data-preset="glyphs" data-i18n="presetGlyphs" type="button"></button>
+          <button data-preset="custom" data-i18n="presetCustom" type="button"></button>
+        </div>
 
-    <div class="custom-editor" id="customEditor">
-      <textarea id="customInput">┌────────────────┬──────────┬──────────┐
+        <div class="workspace-meta">
+          <div class="telemetry-strip">
+            <span class="tel-item"><span data-i18n="telAligned"></span><strong id="telAlignedVal" class="ok">--</strong></span>
+            <span class="tel-sep" aria-hidden="true"></span>
+            <span class="tel-item"><span data-i18n="telLocal"></span><strong id="telLocalVal">--</strong></span>
+          </div>
+          <div class="col-seg" id="colSeg" role="group" aria-label="Layout columns">
+            <button data-cols="1" data-i18n="cols1" type="button"></button>
+            <button class="active" data-cols="2" data-i18n="cols2" type="button"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="custom-area" id="customArea">
+        <textarea id="customInput" aria-label="Custom preview text">┌────────────────┬──────────┬──────────┐
 │ 服务名称       │ 状态     │ 延迟     │
 ├────────────────┼──────────┼──────────┤
 │ api-gateway    │ 运行中   │   18.4ms │
 │ 中英a1混排测试 │ OK正常   │    9.2ms │
 └────────────────┴──────────┴──────────┘</textarea>
-    </div>
+      </div>
 
-    <div id="sectionsMount"></div>
-
-    <section class="export-panel" id="exportPanel">
-      <div class="export-head">
-        <h3>已选字体输出清单（可直接复制发给 AI 或保存备忘）</h3>
-        <div class="export-actions">
-          <button class="btn-ghost" id="clearBtnPanel">清空勾选</button>
-          <button class="btn-primary" id="copyExportBtn" disabled>复制已选清单</button>
+      <section class="stage" aria-label="Specimen comparison stage">
+        <div class="stage-bar">
+          <div class="stage-heading">
+            <h1 class="stage-title" data-i18n="stageTitle"></h1>
+            <span class="stage-sub" data-i18n="stageSub"></span>
+          </div>
+          <div class="stage-tools">
+            <div class="stage-picker">
+              <button class="step-btn" id="stagePrevBtn" type="button" aria-label="Previous font">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10 3.5 5.5 8 10 12.5" />
+                </svg>
+              </button>
+              <div class="stage-select-wrap">
+                <select class="stage-select" id="stageSelect" aria-label="Select font for stage"></select>
+                <svg class="select-chev" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4.5 6.5 8 10l3.5-3.5" />
+                </svg>
+              </div>
+              <button class="step-btn" id="stageNextBtn" type="button" aria-label="Next font">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 3.5 10.5 8 6 12.5" />
+                </svg>
+              </button>
+            </div>
+            <button class="plumb-toggle active" id="plumbBtn" type="button" aria-pressed="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M8 2v12M5 5h6M5 11h6" />
+              </svg>
+              <span id="plumbLabel"></span>
+            </button>
+          </div>
         </div>
-      </div>
-      <textarea class="export-output" id="exportOutput" readonly placeholder="勾选任意字体卡片后，这里会自动生成选中清单与 brew 安装命令…"></textarea>
-    </section>
 
-    <footer class="footer-bar">
-      <div>
-        <strong>延伸：</strong>付费 0.500em 标杆 <strong>PragmataPro</strong> · 或用官方工具自定专属 Iosevka 变体
-      </div>
-      <div class="footer-links">
-        <a href="https://typeof.net/Iosevka/customizer" target="_blank" rel="noreferrer">Iosevka 在线定制器 ↗</a>
-        <a href="https://fsd.it/shop/fonts/pragmatapro/" target="_blank" rel="noreferrer">PragmataPro 官网 ↗</a>
-        <a href="https://github.com/lane128/mono-font-preview" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
-      </div>
-    </footer>
-  </main>
+        <div class="stage-panes">
+          <div class="stage-pane">
+            <div class="pane-head">
+              <div class="pane-id">
+                <span class="pane-name" id="stageLeftName">Agave</span>
+                <span class="pane-metric" id="stageLeftMetric">0.500em</span>
+                <span class="pane-origin" id="stageLeftOrigin"></span>
+              </div>
+              <div class="pane-acts">
+                <span class="drift-pill" id="stageLeftStat"></span>
+                <button class="stage-pick-btn" id="stageSelectToggle" type="button"></button>
+              </div>
+            </div>
+            <div class="stage-canvas" id="stageLeftCanvas">
+              <div class="stage-sample" id="stageLeftSample"></div>
+              <div class="plumb-overlay" id="stageLeftPlumb" aria-hidden="true">
+                <div class="plumb-band"></div>
+                <div class="plumb-thread"></div>
+                <span class="plumb-tag"></span>
+              </div>
+            </div>
+          </div>
 
-  <div class="dock empty" id="selectionDock">
-    <div class="dock-left">
-      <span class="dock-count" id="dockCount">已选 0 款</span>
-      <div class="dock-chips" id="dockChips">
-        <span class="dock-hint">点击卡片左上角勾选框收集心仪字体</span>
-      </div>
-    </div>
-    <div class="dock-right">
-      <button class="btn-ghost" id="jumpExportBtn">查看清单</button>
-      <button class="btn-ghost" id="clearBtnDock" style="display:none;">清空</button>
-      <button class="btn-primary" id="copyDockBtn" disabled>复制已选清单</button>
-    </div>
+          <div class="stage-pane stage-pane-ref">
+            <div class="pane-head">
+              <div class="pane-id">
+                <span class="pane-name">Sarasa Term SC</span>
+                <span class="pane-metric">1.000 / 0.500em</span>
+                <span class="pane-origin ref" data-i18n="baselineBadge"></span>
+              </div>
+              <div class="pane-acts">
+                <span class="drift-pill" id="stageRightStat"></span>
+              </div>
+            </div>
+            <div class="stage-canvas" id="stageRightCanvas">
+              <div class="stage-sample" id="stageRightSample"></div>
+              <div class="plumb-overlay" id="stageRightPlumb" aria-hidden="true">
+                <div class="plumb-band"></div>
+                <div class="plumb-thread"></div>
+                <span class="plumb-tag"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="mount"></div>
+
+      <section class="export-sec" id="exportSec" aria-label="Export selected fonts">
+        <div class="export-head">
+          <div>
+            <h2 data-i18n="exportTitle"></h2>
+            <p class="export-sub" data-i18n="exportSub"></p>
+          </div>
+          <div class="export-acts">
+            <button class="btn-secondary" id="clearPanelBtn" type="button"></button>
+            <button class="btn-secondary" id="copyBrewAllBtn" type="button" disabled></button>
+            <button class="btn-primary" id="copyPanelBtn" type="button" disabled></button>
+          </div>
+        </div>
+        <textarea id="exportOut" readonly></textarea>
+      </section>
+    </main>
   </div>
 
   <script src="./fonts-data.js"></script>
