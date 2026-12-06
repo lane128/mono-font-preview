@@ -3,323 +3,330 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Mono Font Preview · 等宽字体与 2:1 对齐实测台</title>
-<meta name="description" content="46 款精选等宽编程字体在线实测：严格 0.500em 与 Sarasa Term SC 同屏 2:1 中英框线对齐校验、本机安装检测与 Homebrew 一键命令生成。" />
-<meta name="theme-color" content="#f4efe4" />
+<title>Font Preview · 终端与 IDE 等宽字体 2:1 实测台</title>
+<meta name="description" content="Font Preview：纯终端容器与多语言 IDE 代码预览，46 款等宽编程字体 2:1 中英框线对齐实测、斜杠命令交互、12 套常用终端与 IDE 配色、10 种主流编程语言预览。" />
+<meta name="theme-color" content="#131316" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Mono Font Preview · 等宽字体与 2:1 对齐实测台" />
-<meta property="og:description" content="46 款等宽字体与 Iosevka SS01–SS18 实时 2:1 中英混排对齐实测工具。" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c2d5a'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23f4efe4'%3E2:1%3C/text%3E%3C/svg%3E" />
+<meta property="og:title" content="Font Preview · 终端与 IDE 等宽字体 2:1 实测台" />
+<meta property="og:description" content="纯终端容器 + 多语言 IDE 代码预览，支持 46 款等宽字体实时切换、12 套常用终端配色与 2:1 中英对齐实测。" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2319191C' stroke='%23FF2D90' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='13' fill='%23F5F5F7'%3EFP%3C/text%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600;700&family=Iosevka+Charon+Mono:ital,wght@0,400;0,700;1,400&family=M+PLUS+1+Code:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="./styles.css" />
 </head>
-<body data-theme="light">
-  <script>
-    (() => {
-      try {
-        const saved = localStorage.getItem("mono_gallery_theme");
-        const theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        document.documentElement.dataset.theme = theme;
-        document.body.dataset.theme = theme;
-        const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#101933" : "#f4efe4");
-      } catch {}
-    })();
-  </script>
-  <a class="skip-link" href="#mainWorkspace" data-i18n="skipToMain">跳至主内容</a>
-  <header class="mobile-bar" aria-label="Mobile navigation">
-    <div class="mobile-brand">
-      <button class="icon-btn rail-trigger" id="mobileMenuBtn" type="button" aria-label="Toggle controls" aria-expanded="false" aria-controls="appRail">
-        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-          <path d="M3 5.5h14M3 10h14M3 14.5h14" />
-        </svg>
-      </button>
-      <span class="brand-title">Mono Font Preview</span>
-      <span class="brand-ratio">2:1</span>
-    </div>
-    <div class="mobile-actions">
-      <button class="mobile-pill" id="mobileLangBtn" type="button"></button>
-      <button class="mobile-pill" id="mobileThemeBtn" type="button" aria-label="Toggle theme"></button>
-    </div>
-  </header>
-  <div class="rail-backdrop" id="railBackdrop" aria-hidden="true"></div>
+<body data-scheme="dark">
+  <a class="skip-link" href="#appWindow" data-i18n="skipToPrompt">跳至主工作区</a>
 
-  <div class="app-shell">
-    <aside class="rail" id="appRail" aria-label="Workspace controls">
-      <div class="rail-scroll">
-        <div class="rail-header">
-          <div class="brand">
-            <span class="brand-title">Mono Font Preview</span>
-            <span class="brand-ratio">46 · 2:1</span>
-          </div>
-          <div class="rail-header-acts">
-            <a class="rail-icon-link" href="https://github.com/lane128/mono-font-preview" target="_blank" rel="noreferrer" aria-label="GitHub repository" title="GitHub">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8a8.01 8.01 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-              </svg>
-            </a>
-            <button class="rail-icon-link rail-close" id="railCloseBtn" type="button" aria-label="Close menu">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-                <path d="M4 4l8 8M12 4l-8 8" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="rail-switches">
-          <div class="slide-seg" id="themeSeg" data-pos="0" role="group" aria-label="Theme">
-            <span class="slide-thumb" aria-hidden="true"></span>
-            <button type="button" data-theme-val="light" class="active" aria-pressed="true">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                <circle cx="8" cy="8" r="2.8" />
-                <path d="M8 1.6v1.5M8 12.9v1.5M1.6 8h1.5M12.9 8h1.5M3.5 3.5l1.1 1.1M11.4 11.4l1.1 1.1M12.5 3.5l-1.1 1.1M4.6 11.4l-1.1 1.1" />
-              </svg>
-              <span data-i18n="themeLight"></span>
-            </button>
-            <button type="button" data-theme-val="dark" aria-pressed="false">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13 9.7A5.2 5.2 0 0 1 6.3 3a5.3 5.3 0 1 0 6.7 6.7Z" />
-              </svg>
-              <span data-i18n="themeDark"></span>
-            </button>
-          </div>
-
-          <div class="slide-seg" id="langSeg" data-pos="0" role="group" aria-label="Language">
-            <span class="slide-thumb" aria-hidden="true"></span>
-            <button type="button" data-lang="zh" class="active" aria-pressed="true">中文</button>
-            <button type="button" data-lang="en" aria-pressed="false">EN</button>
-          </div>
-        </div>
-
-        <div class="search-field">
-          <svg class="search-ico" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.6" />
-            <path d="M10.6 10.6 14 14" />
-          </svg>
-          <input class="search-input" id="searchInput" type="search" name="fontSearch" autocomplete="off" aria-label="Search fonts" />
-          <kbd class="search-kbd" aria-hidden="true">/</kbd>
-        </div>
-
-        <nav class="cat-nav" id="catTabs" aria-label="Font categories">
-          <div class="rail-group-label" data-i18n="railCatLabel"></div>
-          <button class="cat-btn active" data-cat="indep" aria-pressed="true" type="button">
-            <span data-i18n="catIndep"></span>
-            <span class="cat-num" data-count="indep"></span>
-          </button>
-          <button class="cat-btn" data-cat="iosevka" aria-pressed="false" type="button">
-            <span data-i18n="catIosevka"></span>
-            <span class="cat-num" data-count="iosevka"></span>
-          </button>
-          <button class="cat-btn" data-cat="classic" aria-pressed="false" type="button">
-            <span data-i18n="catClassic"></span>
-            <span class="cat-num" data-count="classic"></span>
-          </button>
-          <button class="cat-btn" data-cat="all" aria-pressed="false" type="button">
-            <span data-i18n="catAll"></span>
-            <span class="cat-num" data-count="all"></span>
-          </button>
+  <div class="app-frame">
+    <!-- Top Site Navigation Bar (Fixed UI Typography, Day=Google / Night=JetBrains) -->
+    <header class="site-nav" aria-label="Primary navigation">
+      <div class="nav-left">
+        <h1 class="nav-brand">Font Preview</h1>
+        <nav class="nav-pages" id="modeSeg" role="tablist" aria-label="Workspace pages">
+          <button class="mode-tab active" data-mode="terminal" role="tab" aria-selected="true" type="button">Terminal</button>
+          <button class="mode-tab" data-mode="ide" role="tab" aria-selected="false" type="button">IDE</button>
         </nav>
-
-        <div class="rail-section">
-          <div class="rail-group-label" data-i18n="railTypeLabel"></div>
-
-          <div class="slider-ctrl">
-            <div class="slider-top">
-              <label for="sizeRange" data-i18n="sizeLabel"></label>
-              <output id="sizeVal" for="sizeRange">14px</output>
-            </div>
-            <input id="sizeRange" type="range" min="11" max="20" step="0.5" value="14" />
-          </div>
-
-          <div class="slider-ctrl">
-            <div class="slider-top">
-              <label for="lhRange" data-i18n="lhLabel"></label>
-              <output id="lhVal" for="lhRange">1.55</output>
-            </div>
-            <input id="lhRange" type="range" min="1.2" max="1.85" step="0.05" value="1.55" />
-          </div>
-
-          <div class="select-ctrl">
-            <label for="cjkSelect" data-i18n="cjkLabel"></label>
-            <div class="select-wrap">
-              <select id="cjkSelect">
-                <option value="'Hiragino Sans GB', 'Noto Sans SC'" data-i18n="cjkOptHiragino" selected></option>
-                <option value="'Sarasa Term SC', 'Noto Sans SC'" data-i18n="cjkOptSarasa"></option>
-                <option value="'Noto Sans SC'" data-i18n="cjkOptNoto"></option>
-                <option value="'PingFang SC', 'Noto Sans SC'" data-i18n="cjkOptPingFang"></option>
-                <option value="'Microsoft YaHei', 'Noto Sans SC'" data-i18n="cjkOptYaHei"></option>
-              </select>
-              <svg class="select-chev" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4.5 6.5 8 10l3.5-3.5" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="toggle-row">
-            <span id="ligLabelText" data-i18n="ligLabel"></span>
-            <button class="chip-switch on" id="ligBtn" type="button" role="switch" aria-checked="true" aria-labelledby="ligLabelText">
-              <span class="chip-track"><span class="chip-knob"></span></span>
-              <span class="chip-state" id="ligState"></span>
-            </button>
-          </div>
-
-          <div class="toggle-row">
-            <span id="onlySelLabel"></span>
-            <button class="chip-switch" id="onlySelBtn" type="button" role="switch" aria-checked="false" aria-labelledby="onlySelLabel">
-              <span class="chip-track"><span class="chip-knob"></span></span>
-              <span class="chip-state" id="onlySelState"></span>
-            </button>
-          </div>
-        </div>
       </div>
 
-      <div class="rail-shortlist" id="railShortlist">
-        <div class="shortlist-head">
-          <span class="shortlist-title" data-i18n="shortlistTitle"></span>
-          <span class="shortlist-badge" id="shortlistCount">0</span>
+      <div class="nav-right">
+        <button class="tb-btn site-mode-btn" id="siteModeBtn" type="button" aria-label="Toggle day and night mode">
+          <span class="mode-icon" id="siteModeIcon" aria-hidden="true"></span>
+          <span id="siteModeLabel">夜间</span>
+        </button>
+
+        <div class="nav-select-wrap">
+          <select class="nav-select" id="langSelect" aria-label="Select interface language">
+            <option value="zh">简体中文</option>
+            <option value="en">English</option>
+          </select>
+          <span class="nav-chev" aria-hidden="true">▾</span>
         </div>
-        <div class="shortlist-chips" id="railChips"></div>
-        <pre class="shortlist-brew" id="railBrew"></pre>
-        <div class="shortlist-acts">
-          <button class="rail-primary-btn" id="railCopyBrewBtn" type="button" disabled></button>
-          <button class="rail-ghost-btn" id="railViewBtn" type="button"></button>
+
+        <div class="saved-wrap" id="savedWrap">
+          <button class="tb-btn saved-btn" id="tbShortlistBtn" type="button" aria-expanded="false" aria-controls="savedPopover">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+            </svg>
+            <span class="saved-label" data-i18n="navSaved"></span>
+            <span class="saved-count tabular-num" id="tbShortlistCount">0</span>
+          </button>
+          <div class="saved-popover" id="savedPopover" role="dialog" aria-label="Saved fonts" hidden></div>
         </div>
+        <a class="tb-btn tb-icon" href="https://github.com/lane128/mono-font-preview" target="_blank" rel="noreferrer" aria-label="GitHub repository" title="GitHub">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8a8.01 8.01 0 0 0 5.47 7.59c.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+        </a>
       </div>
-    </aside>
+    </header>
 
-    <main class="workspace" id="mainWorkspace" tabindex="-1">
-      <div class="workspace-top">
-        <div class="preset-bar" id="presetSeg" role="group" aria-label="Text presets">
-          <button class="active" data-preset="cjk" data-i18n="presetCjk" aria-pressed="true" type="button"></button>
-          <button data-preset="diff" data-i18n="presetDiff" aria-pressed="false" type="button"></button>
-          <button data-preset="code" data-i18n="presetCode" aria-pressed="false" type="button"></button>
-          <button data-preset="glyphs" data-i18n="presetGlyphs" aria-pressed="false" type="button"></button>
-          <button data-preset="custom" data-i18n="presetCustom" aria-pressed="false" type="button"></button>
-        </div>
+    <main class="stage-backdrop" id="stageBackdrop">
+      <div class="workspace-wrap" id="workspaceWrap">
+        <div class="workspace-main-grid" id="workspaceMainGrid">
+          <!-- Main Container Window (Terminal OR IDE) -->
+          <section class="term-window" id="appWindow" aria-label="Mono font terminal and IDE container">
+            <!-- Native Apple Window Titlebar -->
+            <div class="term-titlebar">
+              <div class="tb-left">
+                <span class="traffic" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tb-session" id="tbSession">~/2:1-lab · zsh</span>
+              </div>
+              <span class="tb-right-meta" id="tbWindowMeta"></span>
+            </div>
 
-        <div class="workspace-meta">
-          <div class="telemetry-strip">
-            <span class="tel-item"><span data-i18n="telAligned"></span><strong id="telAlignedVal" class="ok">--</strong></span>
-            <span class="tel-sep" aria-hidden="true"></span>
-            <span class="tel-item"><span data-i18n="telLocal"></span><strong id="telLocalVal">--</strong></span>
-          </div>
-          <div class="col-seg" id="colSeg" role="group" aria-label="Layout columns">
-            <button data-cols="1" data-i18n="cols1" aria-pressed="false" type="button"></button>
-            <button class="active" data-cols="2" data-i18n="cols2" aria-pressed="true" type="button"></button>
-          </div>
-        </div>
-      </div>
+            <!-- =================================================================
+                 PAGE 1: Pure Terminal View (Strictly Terminal Output & Prompt Only)
+                 ================================================================= -->
+            <div class="page-view" id="terminalPage">
+              <div class="term-viewport" id="termViewport">
+                <!-- Single-Pane Pure Terminal Screen -->
+                <div class="single-view" id="singleView">
+                  <div class="cmd-echo-banner" id="specimenCmdBanner"></div>
 
-      <div class="custom-area" id="customArea">
-        <textarea id="customInput" aria-label="Custom preview text">┌────────────────┬──────────┬──────────┐
+                  <div class="specimen-canvas" id="singleCanvas">
+                    <div class="specimen-buffer" id="singleSample"></div>
+                    <div class="plumb-overlay" id="singlePlumb" aria-hidden="true">
+                      <div class="plumb-band"></div>
+                      <div class="plumb-edge"></div>
+                      <div class="plumb-thread"></div>
+                      <span class="plumb-tag"></span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tmux Split Comparison View -->
+                <div class="tmux-view" id="tmuxView" hidden>
+                  <div class="tmux-grid">
+                    <div class="tmux-pane" id="tmuxPaneA">
+                      <div class="tmux-pane-head">
+                        <span class="tmux-pane-title"><span class="pane-num">01</span> <span id="splitNameA"></span> <span class="tmux-meta" id="splitMetaA"></span></span>
+                        <span class="drift-readout" id="splitStatA"></span>
+                      </div>
+                      <div class="specimen-canvas" id="splitCanvasA">
+                        <div class="specimen-buffer" id="splitSampleA"></div>
+                        <div class="plumb-overlay" id="splitPlumbA" aria-hidden="true">
+                          <div class="plumb-band"></div>
+                          <div class="plumb-edge"></div>
+                          <div class="plumb-thread"></div>
+                          <span class="plumb-tag"></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="tmux-pane" id="tmuxPaneB">
+                      <div class="tmux-pane-head">
+                        <span class="tmux-pane-title"><span class="pane-num b">02</span> <span id="splitNameB"></span> <span class="tmux-meta" id="splitMetaB"></span></span>
+                        <span class="drift-readout" id="splitStatB"></span>
+                      </div>
+                      <div class="specimen-canvas" id="splitCanvasB">
+                        <div class="specimen-buffer" id="splitSampleB"></div>
+                        <div class="plumb-overlay" id="splitPlumbB" aria-hidden="true">
+                          <div class="plumb-band"></div>
+                          <div class="plumb-edge"></div>
+                          <div class="plumb-thread"></div>
+                          <span class="plumb-tag"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Custom Scratch Buffer (only when /preset custom) -->
+                <div class="custom-editor" id="customArea" hidden>
+                  <div class="custom-head">
+                    <span data-i18n="scratchHint"></span>
+                    <button class="meta-act" id="customDoneBtn" type="button" data-i18n="presetCjkBack"></button>
+                  </div>
+                  <textarea id="customInput" rows="5" aria-label="Custom terminal preview text">┌────────────────┬──────────┬──────────┐
 │ 服务名称       │ 状态     │ 延迟     │
 ├────────────────┼──────────┼──────────┤
 │ api-gateway    │ 运行中   │   18.4ms │
 │ 中英a1混排测试 │ OK正常   │    9.2ms │
 └────────────────┴──────────┴──────────┘</textarea>
+                </div>
+
+                <!-- Scrollable Terminal Command Output Log -->
+                <div class="term-log" id="termLog" role="log" aria-live="polite"></div>
+              </div>
+
+              <!-- In-Terminal Interactive TUI Dock (Slash Menu / /font / /config / /preset / /shortlist) -->
+              <div class="tui-dock" id="tuiDock" hidden></div>
+
+              <!-- Pure Terminal Prompt Row (No Web Clutter) -->
+              <div class="term-footer">
+                <form class="prompt-row" id="termForm" autocomplete="off">
+                  <label class="prompt-prefix" for="termInput">
+                    <span class="prompt-dir">~/2:1</span>
+                    <span class="prompt-glyph">❯</span>
+                  </label>
+                  <div class="prompt-input-wrap">
+                    <div class="prompt-ghost" id="termGhost" aria-hidden="true"></div>
+                    <input class="prompt-input" id="termInput" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Terminal slash command input" />
+                  </div>
+                  <span class="prompt-tab-badge" id="termTabBadge" aria-hidden="true">Tab</span>
+                </form>
+              </div>
+            </div>
+
+            <!-- =================================================================
+                 PAGE 2: Multi-Language IDE Code Preview
+                 ================================================================= -->
+            <div class="page-view ide-page" id="idePage" hidden>
+              <div class="ide-toolbar">
+                <div class="ide-tool-group">
+                  <button class="ide-step-btn" id="idePrevFontBtn" type="button" aria-label="Previous font">←</button>
+                  <div class="ide-select-wrap">
+                    <select class="ide-select" id="ideFontASelect" aria-label="Select editor font"></select>
+                    <span class="ide-chev" aria-hidden="true">▾</span>
+                  </div>
+                  <button class="ide-step-btn" id="ideNextFontBtn" type="button" aria-label="Next font">→</button>
+
+                  <button class="meta-act" id="ideSplitBtn" type="button"></button>
+
+                  <div class="ide-select-wrap" id="ideFontBWrap" hidden>
+                    <select class="ide-select" id="ideFontBSelect" aria-label="Select compare font"></select>
+                    <span class="ide-chev" aria-hidden="true">▾</span>
+                  </div>
+                </div>
+
+                <div class="ide-tool-group">
+                  <div class="ide-select-wrap ide-theme-wrap">
+                    <select class="ide-select" id="ideSyntaxSelect" aria-label="Select IDE code color scheme"></select>
+                    <span class="ide-chev" aria-hidden="true">▾</span>
+                  </div>
+
+                  <div class="ide-size-ctrl" aria-label="Font size">
+                    <button class="ide-step-btn" id="ideSizeDown" type="button" aria-label="Decrease font size">−</button>
+                    <span class="ide-size-val tabular-num" id="ideSizeVal">14px</span>
+                    <button class="ide-step-btn" id="ideSizeUp" type="button" aria-label="Increase font size">+</button>
+                  </div>
+
+                  <button class="meta-act" id="ideLigBtn" type="button"></button>
+                </div>
+              </div>
+
+              <div class="ide-body">
+                <aside class="ide-sidebar" aria-label="Programming languages">
+                  <div class="ide-sidebar-head" data-i18n="ideExplorerHead"></div>
+                  <div class="ide-file-list" id="ideFileList" role="tablist" aria-label="Language files"></div>
+                </aside>
+
+                <div class="ide-editor-col">
+                  <div class="ide-tabs" id="ideTabs" role="tablist" aria-label="Open language buffers"></div>
+
+                  <div class="ide-code-grid" id="ideCodeGrid">
+                    <div class="ide-code-pane" id="idePaneA">
+                      <div class="ide-pane-bar" id="idePaneBarA" hidden>
+                        <span class="pane-num">01</span>
+                        <span class="ide-pane-name" id="idePaneNameA"></span>
+                        <span class="ide-pane-meta" id="idePaneMetaA"></span>
+                      </div>
+                      <div class="ide-scroll" id="ideScrollA">
+                        <div class="ide-gutter" id="ideGutterA" aria-hidden="true"></div>
+                        <div class="ide-code" id="ideCodeA"></div>
+                      </div>
+                    </div>
+
+                    <div class="ide-code-pane" id="idePaneB" hidden>
+                      <div class="ide-pane-bar">
+                        <span class="pane-num b">02</span>
+                        <span class="ide-pane-name" id="idePaneNameB"></span>
+                        <span class="ide-pane-meta" id="idePaneMetaB"></span>
+                      </div>
+                      <div class="ide-scroll" id="ideScrollB">
+                        <div class="ide-gutter" id="ideGutterB" aria-hidden="true"></div>
+                        <div class="ide-code" id="ideCodeB"></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="ide-statusbar">
+                <div class="ide-status-left">
+                  <span id="ideStatusLang">TypeScript</span>
+                  <span class="tb-sep" aria-hidden="true">·</span>
+                  <span id="ideStatusTheme">Tokyo Night</span>
+                  <span class="tb-sep" aria-hidden="true">·</span>
+                  <span id="ideStatusIndent">Spaces: 2</span>
+                </div>
+                <div class="ide-status-right">
+                  <span id="ideStatusFont">Agave (0.500em)</span>
+                  <span class="tb-sep" aria-hidden="true">·</span>
+                  <span id="ideStatusCjk">Hiragino Sans GB</span>
+                  <span class="tb-sep" aria-hidden="true">·</span>
+                  <button class="meta-act" id="ideToTermBtn" type="button" data-i18n="backToTerminal"></button>
+                </div>
+              </footer>
+            </div>
+          </section>
+
+          <!-- Side Usage Guide & Specimen Telemetry (Outside Terminal, Fixed UI Font!) -->
+          <aside class="side-guide" id="sideGuide" aria-label="Terminal usage guide and specimen details">
+            <div class="guide-section">
+              <div class="guide-font-head">
+                <h2 class="guide-font-name" id="guideFontName">Agave</h2>
+                <span class="guide-drift" id="guideStat"></span>
+              </div>
+              <div class="guide-meta" id="guideFontMeta">0.500em · WebFont</div>
+              <p class="guide-desc" id="guideFontDesc"></p>
+              <div class="guide-actions">
+                <button class="guide-act" id="guidePrevBtn" type="button" aria-label="Previous font">←</button>
+                <button class="guide-act" id="guideNextBtn" type="button" aria-label="Next font">→</button>
+                <button class="guide-act" id="guidePickBtn" type="button"></button>
+                <button class="guide-act" id="guideBrewBtn" type="button"></button>
+                <button class="guide-act" id="guideSplitBtn" type="button"></button>
+              </div>
+            </div>
+
+            <div class="guide-section guide-controls-sec">
+              <div class="guide-theme-row">
+                <label class="guide-theme-label" for="guideThemeSelect" data-i18n="guideTermTheme"></label>
+                <div class="nav-select-wrap guide-select-wrap">
+                  <select class="nav-select guide-select" id="guideThemeSelect" aria-label="Select Terminal and IDE color scheme"></select>
+                  <span class="nav-chev" aria-hidden="true">▾</span>
+                </div>
+              </div>
+              <div class="guide-theme-row">
+                <label class="guide-theme-label" for="guideCjkSelect" data-i18n="guideCjkFallback"></label>
+                <div class="nav-select-wrap guide-select-wrap">
+                  <select class="nav-select guide-select" id="guideCjkSelect" aria-label="Select CJK fallback font"></select>
+                  <span class="nav-chev" aria-hidden="true">▾</span>
+                </div>
+              </div>
+              <div class="guide-theme-row" id="guideRenderRow">
+                <label class="guide-theme-label" for="guideRenderSelect" data-i18n="guideRenderMode"></label>
+                <div class="nav-select-wrap guide-select-wrap">
+                  <select class="nav-select guide-select" id="guideRenderSelect" aria-label="Select terminal rendering mode"></select>
+                  <span class="nav-chev" aria-hidden="true">▾</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="guide-section" id="guideTerminalCmds">
+              <h2 class="guide-title" data-i18n="guideCmdTitle"></h2>
+              <div class="guide-cmd-list" id="guideCmdList">
+                <button class="guide-cmd-row" type="button" data-run="/font"><span class="gc-name">/font</span><span class="gc-desc" data-i18n="gCmdFont"></span></button>
+                <button class="guide-cmd-row" type="button" data-run="/compare"><span class="gc-name">/compare</span><span class="gc-desc" data-i18n="gCmdCompare"></span></button>
+                <button class="guide-cmd-row" type="button" data-run="/config"><span class="gc-name">/config</span><span class="gc-desc" data-i18n="gCmdConfig"></span></button>
+                <button class="guide-cmd-row" type="button" data-run="/preset"><span class="gc-name">/preset</span><span class="gc-desc" data-i18n="gCmdPreset"></span></button>
+                <button class="guide-cmd-row" type="button" data-run="/theme"><span class="gc-name">/theme</span><span class="gc-desc" data-i18n="gCmdTheme"></span></button>
+                <button class="guide-cmd-row" type="button" data-run="/brew"><span class="gc-name">/brew</span><span class="gc-desc" data-i18n="gCmdBrew"></span></button>
+                <button class="guide-cmd-row" type="button" data-run="/help"><span class="gc-name">/help</span><span class="gc-desc" data-i18n="gCmdHelp"></span></button>
+              </div>
+            </div>
+
+            <div class="guide-section">
+              <h2 class="guide-title" data-i18n="guideInfoTitle"></h2>
+              <p class="guide-note" id="guideEnvLine"></p>
+              <p class="guide-note" data-i18n="wsTip"></p>
+              <p class="guide-keys" data-i18n="wsKeys"></p>
+            </div>
+          </aside>
+        </div>
       </div>
-
-      <section class="stage" aria-label="Specimen comparison stage">
-        <div class="stage-bar">
-          <div class="stage-heading">
-            <h1 class="stage-title" data-i18n="stageTitle"></h1>
-            <span class="stage-sub" data-i18n="stageSub"></span>
-          </div>
-          <div class="stage-tools">
-            <div class="stage-picker">
-              <button class="step-btn" id="stagePrevBtn" type="button" aria-label="Previous font">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 3.5 5.5 8 10 12.5" />
-                </svg>
-              </button>
-              <div class="stage-select-wrap">
-                <select class="stage-select" id="stageSelect" aria-label="Select font for stage"></select>
-                <svg class="select-chev" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4.5 6.5 8 10l3.5-3.5" />
-                </svg>
-              </div>
-              <button class="step-btn" id="stageNextBtn" type="button" aria-label="Next font">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 3.5 10.5 8 6 12.5" />
-                </svg>
-              </button>
-            </div>
-            <button class="plumb-toggle active" id="plumbBtn" type="button" aria-pressed="true">
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                <path d="M8 2v12M5 5h6M5 11h6" />
-              </svg>
-              <span id="plumbLabel"></span>
-            </button>
-          </div>
-        </div>
-
-        <div class="stage-panes">
-          <div class="stage-pane">
-            <div class="pane-head">
-              <div class="pane-id">
-                <span class="pane-name" id="stageLeftName">Agave</span>
-                <span class="pane-metric" id="stageLeftMetric">0.500em</span>
-                <span class="pane-origin" id="stageLeftOrigin"></span>
-              </div>
-              <div class="pane-acts">
-                <span class="drift-pill" id="stageLeftStat"></span>
-                <button class="stage-pick-btn" id="stageSelectToggle" type="button" aria-pressed="false"></button>
-              </div>
-            </div>
-            <div class="stage-canvas" id="stageLeftCanvas">
-              <div class="stage-sample" id="stageLeftSample"></div>
-              <div class="plumb-overlay" id="stageLeftPlumb" aria-hidden="true">
-                <div class="plumb-band"></div>
-                <div class="plumb-edge"></div>
-                <div class="plumb-thread"></div>
-                <span class="plumb-tag"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="stage-pane stage-pane-ref">
-            <div class="pane-head">
-              <div class="pane-id">
-                <span class="pane-name">Sarasa Term SC</span>
-                <span class="pane-metric">1.000 / 0.500em</span>
-                <span class="pane-origin ref" data-i18n="baselineBadge"></span>
-              </div>
-              <div class="pane-acts">
-                <span class="drift-pill" id="stageRightStat"></span>
-              </div>
-            </div>
-            <div class="stage-canvas" id="stageRightCanvas">
-              <div class="stage-sample" id="stageRightSample"></div>
-              <div class="plumb-overlay" id="stageRightPlumb" aria-hidden="true">
-                <div class="plumb-band"></div>
-                <div class="plumb-edge"></div>
-                <div class="plumb-thread"></div>
-                <span class="plumb-tag"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <div id="mount"></div>
-
-      <section class="export-sec" id="exportSec" aria-label="Export selected fonts">
-        <div class="export-head">
-          <div>
-            <h2 data-i18n="exportTitle"></h2>
-            <p class="export-sub" data-i18n="exportSub"></p>
-          </div>
-          <div class="export-acts">
-            <button class="btn-secondary" id="clearPanelBtn" type="button"></button>
-            <button class="btn-secondary" id="copyBrewAllBtn" type="button" disabled></button>
-            <button class="btn-primary" id="copyPanelBtn" type="button" disabled></button>
-          </div>
-        </div>
-        <textarea id="exportOut" readonly aria-label="已选字体清单与安装命令"></textarea>
-      </section>
     </main>
   </div>
 
@@ -330,6 +337,8 @@
   </div>
 
   <script src="./fonts-data.js"></script>
+  <script src="./themes-data.js"></script>
+  <script src="./ide-data.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
